@@ -1,9 +1,10 @@
 ﻿@model VeterinerKlinigi.Models.Hayvan
 
+<div>
+    <a asp-controller="Hayvan" asp-action="Create"
+       class="btn btn-success">Hayvan Ekle</a>
+</div>
 
-<h1>@Model.Name</h1>
-<p>@Model.Breed</p>
+<h2>@Model.Name</h2>
 <p>@Model.Species</p>
-<p>Birth Date: @Model.BirthDate.ToString("yyyy-MM-dd")</p>
-<p>Weight: @Model.Weight kg</p>		
-
+<p>@Model.Weight</p>

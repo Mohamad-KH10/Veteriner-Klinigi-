@@ -17,6 +17,25 @@ namespace VeterinerKlinigi.Controllers
             return View(H);
         }
 
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Create(Hayvan H)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(H);
+            }
+
+            return View("Index", H);
+        }
+
     }
 }
 
