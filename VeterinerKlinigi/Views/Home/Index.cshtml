@@ -1,171 +1,75 @@
-﻿@{
+@{
     ViewData["Title"] = "Ana Sayfa";
+    var icons = Url.Content("~/images/clinic/icons.svg");
+    var services = new (string Icon, string Name)[]
+    {
+        ("stethoscope", "Genel Muayene"),
+        ("syringe", "Aşılama"),
+        ("scissors", "Kısırlaştırma"),
+        ("tooth", "Diş Sağlığı"),
+        ("microscope", "Laboratuvar"),
+        ("bed", "Yatılı Tedavi"),
+        ("grooming", "Bakım ve Kuaför"),
+        ("bowl", "Beslenme Danışmanlığı")
+    };
+    var features = new (string Icon, string Title, string Text)[]
+    {
+        ("calendar", "Online Randevu", "Hızlı ve kolay randevu oluşturun."),
+        ("paw", "Evcil Hayvan Kaydı", "Dostunuzun bilgilerini kaydedin."),
+        ("syringe", "Aşı Takibi", "Aşı ve sağlık takviminizi yönetin."),
+        ("bell", "Hatırlatmalar", "Aşı ve kontrol zamanı için bildirim alın.")
+    };
 }
-
-<!-- HERO SECTION -->
-
-<div class="row g-0 p-5 align-items-center"
-     style="background-color: #e1efeb; min-height: 420px;">
-
-    <div class="col-md-7 pe-md-5">
-
-        <h6 class="mb-3"
-            style="color: #435b56; letter-spacing: 2px;">
-            VETERİNER KLİNİĞİ
-        </h6>
-
-        <h1 class="fw-bold mb-3"
-            style="color: #123f42; font-size: 40px;">
-            Dostlarınızın sağlığı bizim için değerli.
-        </h1>
-
-        <p class="mb-4 fs-5"
-           style="color: #435b56;">
-            Evcil hayvanlarınız için güvenilir sağlık
-            hizmetleri ve kolay randevu sistemi.
-        </p>
-
-        <a asp-area=""
-           asp-controller="Home"
-           asp-action="Randevu"
-           class="btn btn-lg text-white me-2 mb-2"
-           style="background-color: #176d61;">
-            Randevu Al
-        </a>
-
-        <a asp-area=""
-           asp-controller="Home"
-           asp-action="UyeOl"
-           class="btn btn-outline-success btn-lg mb-2">
-            Üye Ol
-        </a>
-
-    </div>
-
-    <div class="col-md-5 text-center mt-4 mt-md-0">
-
-        <img src="~/images/hero.jpg"
-             alt="Yavru kediler"
-             class="img-fluid rounded-4 shadow-sm"
-             style="width: 100%; max-width: 480px; height: auto;" />
-
-    </div>
-
-</div>
-
-
-<!-- HIZMETLERIMIZ -->
-
-<div class="py-5"
-     style="background-color: #f6f8f8;">
-
-    <div class="container"
-         style="max-width: 900px;">
-
-        <h2 class="text-center fw-bold mb-4"
-            style="color: #123f42;">
-            Hizmetlerimiz
-        </h2>
-
-        <div class="row g-4 text-center">
-
-            <!-- ASI -->
-
-            <div class="col-md-6">
-
-                <div class="bg-white shadow-sm rounded-4 border p-4 h-100">
-
-                    <img src="~/images/syringe.png"
-                         alt="Aşı"
-                         class="mb-3"
-                         style="width: 40px; height: auto;" />
-
-                    <h3 style="color: #123f42;">
-                        Aşı
-                    </h3>
-
-                    <p class="text-muted mb-0">
-                        Aşı ve sağlık takibi
-                    </p>
-
+<div class="clinic-home">
+    <section class="clinic-hero" aria-labelledby="heroTitle">
+        <div class="hero-plant" aria-hidden="true"></div>
+        <img class="hero-photo" src="~/images/clinic/hero-animals.webp" alt="Veteriner kliniğinde bir golden retriever ve bir kedi" fetchpriority="high" />
+        <div class="clinic-wrap hero-inner">
+            <div class="hero-content">
+                <h1 id="heroTitle">Dostlarınızın Sağlığı<br />Bizim İçin Önemli <svg class="hero-paw" aria-hidden="true"><use href="@(icons + "#paw")" /></svg></h1>
+                <div class="hero-underline" aria-hidden="true"></div>
+                <p>Kedi, köpek ve tüm evcil dostlarınız için güvenilir,<br class="hero-break" /> modern ve şefkatli veteriner hizmeti.</p>
+                <div class="hero-actions">
+                    <a class="clinic-btn solid-btn" asp-controller="Account" asp-action="Login"><svg aria-hidden="true"><use href="@(icons + "#calendar")" /></svg>Randevu Al</a>
+                    <a class="clinic-btn outline-btn" asp-controller="Hizmetler" asp-action="Index"  ><svg aria-hidden="true"><use href="@(icons + "#health")" /></svg>Hizmetlerimizi İncele</a>
                 </div>
-
             </div>
-
-
-            <!-- BAKIM -->
-
-            <div class="col-md-6">
-
-                <div class="bg-white shadow-sm rounded-4 border p-4 h-100">
-
-                    <img src="~/images/scrissors.png"
-                         alt="Bakım"
-                         class="mb-3"
-                         style="width: 40px; height: auto;" />
-
-                    <h3 style="color: #123f42;">
-                        Bakım
-                    </h3>
-
-                    <p class="text-muted mb-0">
-                        Tıraş ve bakım hizmetleri
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- MUAYENE -->
-
-            <div class="col-md-6">
-
-                <div class="bg-white shadow-sm rounded-4 border p-4 h-100">
-
-                    <img src="~/images/stethoscope.png"
-                         alt="Muayene"
-                         class="mb-3"
-                         style="width: 40px; height: auto;" />
-
-                    <h3 style="color: #123f42;">
-                        Muayene
-                    </h3>
-
-                    <p class="text-muted mb-0">
-                        Genel sağlık kontrolü
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- CERRAHI -->
-
-            <div class="col-md-6">
-
-                <div class="bg-white shadow-sm rounded-4 border p-4 h-100">
-
-                    <img src="~/images/heart-pulse.png"
-                         alt="Cerrahi"
-                         class="mb-3"
-                         style="width: 40px; height: auto;" />
-
-                    <h3 style="color: #123f42;">
-                        Cerrahi
-                    </h3>
-
-                    <p class="text-muted mb-0">
-                        Cerrahi müdahaleler
-                    </p>
-
-                </div>
-
-            </div>
-
         </div>
-
-    </div>
-
+    </section>
+    <section class="clinic-wrap clinic-features" aria-label="Online hizmetler">
+        @foreach (var feature in features)
+        {
+            <div class="feature-item">
+                <svg class="feature-icon" aria-hidden="true"><use href="@(icons + "#" + feature.Icon)" /></svg>
+                <div><h2>@feature.Title</h2><p>@feature.Text</p></div>
+            </div>
+        }
+    </section>
+    <section class="clinic-wrap clinic-about" id="hakkimizda">
+        <img class="about-photo" src="~/images/clinic/clinic-reception.webp" alt="Veteriner kliniği resepsiyon alanı" />
+        <div class="about-copy">
+            <h2>Hakkımızda</h2>
+            <p>Veteriner Kliniği olarak, evcil dostlarımızın sağlığını korumak, hastalıklarını tedavi etmek ve yaşam kalitelerini artırmak için uzman ekibimizle hizmet veriyoruz.</p>
+            <a class="clinic-btn solid-btn about-btn" asp-controller="Hakkimizda" asp-action="Index">Daha Fazla Bilgi <svg aria-hidden="true"><use href="@(icons + "#arrow-right")" /></svg></a>
+        </div>
+        <div class="about-values">
+            <div><svg aria-hidden="true"><use href="@(icons + "#stethoscope")" /></svg><span>Uzman Veterinerler</span></div>
+            <div><svg aria-hidden="true"><use href="@(icons + "#heart")" /></svg><span>Modern Ekipmanlar</span></div>
+            <div><svg aria-hidden="true"><use href="@(icons + "#shield")" /></svg><span>Güvenilir Hizmet</span></div>
+            <svg class="values-watermark" aria-hidden="true"><use href="@(icons + "#paw")" /></svg>
+        </div>
+    </section>
+    <section class="clinic-wrap clinic-services" id="hizmetler">
+        <h2 class="section-heading"><span></span><b><svg aria-hidden="true"><use href="@(icons + "#paw")" /></svg>Hizmetlerimiz</b><span></span></h2>
+        <div class="service-grid">
+            @foreach (var service in services)
+            {
+                <article class="service-tile"><svg aria-hidden="true"><use href="@(icons + "#" + service.Icon)" /></svg><h3>@service.Name</h3></article>
+            }
+        </div>
+    </section>
+    <section class="clinic-wrap clinic-vets" id="veterinerler">
+        <h2>Veteriner Hekimlerimiz</h2>
+        <p>Veteriner hekimlerimizin bilgileri yakında eklenecektir.</p>
+    </section>
 </div>

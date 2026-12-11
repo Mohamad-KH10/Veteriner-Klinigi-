@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+<div class="vp-shell">
+    <aside class="vp-sidebar" aria-label="Panel menüsü">
+        <div class="vp-side-heading"><span>ÇALIŞMA ALANI</span><strong>Yönetim Paneli</strong></div>
+        <nav class="vp-nav">
+            <a href="#panel-baslangic" class="vp-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5h16v16M2 21h20M9 21v-5h6v5M8 9h2m4 0h2M8 12h2m4 0h2"/></svg><span>Genel Bakış</span></a>
+            <a href="#modul-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5h16v16M2 21h20M9 21v-5h6v5M8 9h2m4 0h2M8 12h2m4 0h2"/></svg><span>Klinik Yönetimi</span></a>
+            <a href="#modul-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span>Hizmet Yönetimi</span></a>
+            <a href="#modul-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/></svg><span>Veteriner Yönetimi</span></a>
+            <a href="#modul-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/></svg><span>Kullanıcı Yönetimi</span></a>
+            <a href="#modul-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg><span>Randevu Yönetimi</span></a>
+            <a href="#modul-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 17v-5m5 5V7m5 10V4"/></svg><span>Raporlar</span></a>
+        </nav>
+        <div class="vp-side-note"><strong>Veteriner Kliniği</strong><span>Güvenli kullanıcı alanı</span></div>
+    </aside>
+    <div class="vp-content" id="panel-baslangic">
+        <div class="vp-breadcrumb">Panel / Genel Bakış</div>
+        <header class="vp-welcome">
+            <div><span class="vp-eyebrow">VETERİNER KLİNİĞİ</span><h1>Yönetim Paneli</h1><p>Klinik yönetimini tek noktadan takip edin.</p></div>
+            <div class="vp-profile"><span class="vp-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/></svg></span><div><strong>Yönetici</strong><span>@User.Identity?.Name</span></div></div>
+        </header>
+        <div class="vp-section-heading"><div><h2>İşlemler</h2><p>İlgili modülü seçerek çalışma alanınıza ulaşın.</p></div><span class="vp-count">6 modül</span></div>
+        <div class="vp-grid">
+                <article class="vp-card" id="modul-1">
+                    <div class="vp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5h16v16M2 21h20M9 21v-5h6v5M8 9h2m4 0h2M8 12h2m4 0h2"/></svg></div>
+                    <div class="vp-card-content"><h3>Klinik Yönetimi</h3><p>Klinik bilgileri ve çalışma düzeni</p></div>
+                    <span class="vp-status">Hazırlanıyor</span>
+                </article>
+                <article class="vp-card" id="modul-2">
+                    <div class="vp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div>
+                    <div class="vp-card-content"><h3>Hizmet Yönetimi</h3><p>Muayene, aşı ve diğer hizmetler</p></div>
+                    <span class="vp-status">Hazırlanıyor</span>
+                </article>
+                <article class="vp-card" id="modul-3">
+                    <div class="vp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/></svg></div>
+                    <div class="vp-card-content"><h3>Veteriner Yönetimi</h3><p>Veteriner hekimler ve çalışma saatleri</p></div>
+                    <span class="vp-status">Hazırlanıyor</span>
+                </article>
+                <article class="vp-card" id="modul-4">
+                    <div class="vp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/></svg></div>
+                    <div class="vp-card-content"><h3>Kullanıcı Yönetimi</h3><p>Üyeler ve kullanıcı yetkileri</p></div>
+                    <span class="vp-status">Hazırlanıyor</span>
+                </article>
+                <article class="vp-card" id="modul-5">
+                    <div class="vp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg></div>
+                    <div class="vp-card-content"><h3>Randevu Yönetimi</h3><p>Klinik genelindeki randevular</p></div>
+                    <span class="vp-status">Hazırlanıyor</span>
+                </article>
+                <article class="vp-card" id="modul-6">
+                    <div class="vp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 17v-5m5 5V7m5 10V4"/></svg></div>
+                    <div class="vp-card-content"><h3>Raporlar</h3><p>Klinik faaliyetleri ve istatistikler</p></div>
+                    <span class="vp-status">Hazırlanıyor</span>
+                </article>
+        </div>
+        <div class="vp-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><strong>Hesabınız doğrulandı.</strong><p>Bu panel yalnızca yetkili kullanıcılar tarafından görüntülenebilir. Modüllerin veri işlemleri sonraki aşamada etkinleştirilecektir.</p></div></div>
+    </div>
+</div>
