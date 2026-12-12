@@ -1,0 +1,49 @@
+/* Sadece Veterinerler, Hakkımızda ve İletişim sayfaları. */
+.public-page {color:var(--clinic-ink); background:#fff;}
+.public-hero {background:linear-gradient(118deg,#e9f5f1,#f5faf8 60%,#dcece7);padding:36px 0;}
+.public-hero-grid {display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(24px,4.5vw,80px);align-items:center;}
+.public-hero h1 {font-size:clamp(34px,3.65vw,60px);line-height:1.12;font-weight:800;letter-spacing:-1.3px;margin:0 0 15px;}
+.public-hero p {font-size:clamp(16px,1.3vw,21px);line-height:1.55;color:#365455;max-width:620px;margin:0 0 24px;}
+.public-hero-photo {display:block;width:100%;height:clamp(235px,23vw,340px);object-fit:cover;border-radius:20px;box-shadow:0 10px 26px #143f421a;}
+.public-crumb {font-size:14px;color:#52716c;margin-bottom:24px;}
+.public-crumb a {color:var(--clinic-green);text-decoration:none;}
+.public-kicker {color:var(--clinic-green);font-size:13px;font-weight:750;letter-spacing:1.6px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.public-content {padding:36px 0 42px;}
+.public-heading {margin:0 0 22px;}
+.public-heading h2,.public-story h2 {font-size:clamp(26px,2.2vw,35px);font-weight:800;margin:0 0 8px;}
+.public-heading p {color:#526969;margin:0;font-size:16px;}
+.public-demo {display:flex;align-items:center;gap:10px;padding:12px 16px;background:#eef6f3;border:1px solid #dcece6;border-radius:10px;color:#46625d;font-size:14px;margin-bottom:20px;}
+.public-grid {display:grid;gap:22px;}
+.public-grid.three {grid-template-columns:repeat(3,minmax(0,1fr));}
+.public-card {background:#fff;border:1px solid #dce9e6;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px #143f420b;min-width:0;}
+.doctor-card {display:flex;flex-direction:column;}
+.doctor-card > img {display:block;width:100%;height:clamp(165px,16vw,245px);object-fit:cover;}
+.public-card-body {display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:22px;}
+.public-tag {font-weight:700;color:var(--clinic-green);background:#e8f5f0;border-radius:30px;padding:6px 12px;font-size:13px;margin:0 0 13px;}
+.public-card h3 {font-size:22px;font-weight:780;margin:0 0 9px;}
+.public-card p,.public-story p {color:#526969;line-height:1.65;margin:0 0 15px;}
+.public-card-body p {flex:1;}
+.public-detail {border-top:1px solid #e5edeb;width:100%;padding:12px 0;color:#267367;font-size:14px;font-weight:650;display:flex;gap:7px;align-items:center;margin-bottom:8px;}
+.public-card-body .clinic-btn {font-size:15px;padding:11px 13px;width:100%;justify-content:space-between;}
+.public-banner {display:flex;align-items:center;justify-content:space-between;gap:24px;background:#e7f4ef;border-radius:18px;padding:24px 30px;margin-top:30px;}
+.public-banner h2 {font-size:clamp(22px,1.85vw,29px);font-weight:780;margin:0 0 7px;}
+.public-banner p {color:#44605e;margin:0;}
+.public-banner .clinic-btn {white-space:nowrap;}
+.public-story {display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(22px,4vw,64px);align-items:center;margin-bottom:36px;}
+.public-story img {display:block;width:100%;height:clamp(210px,23vw,340px);object-fit:cover;border-radius:18px;}
+.public-value {padding:25px;}
+.public-value p {margin-bottom:0;}
+.public-value-icon {display:grid;place-items:center;width:54px;height:54px;border-radius:13px;color:var(--clinic-green);background:#eaf6f1;margin-bottom:16px;}
+.public-value-icon svg {width:28px;height:28px;}
+.contact-grid {grid-template-columns:repeat(4,minmax(0,1fr));}
+.contact-panels {grid-template-columns:1fr 1fr;margin-top:24px;}
+.public-location,.public-question {padding:26px;}
+.public-location {background:linear-gradient(140deg,#f1f8f5,#fff);}
+.public-location h2,.public-question h2 {font-size:25px;font-weight:780;margin:0 0 12px;}
+.location-status {padding:24px;background:#e3f0ea;border:1px dashed #9cbfb4;border-radius:12px;color:#486860;text-align:center;}
+.public-question details {border-top:1px solid #e5edeb;padding:13px 0;}
+.public-question summary {font-weight:700;cursor:pointer;color:var(--clinic-ink);}
+.public-question details p {margin:10px 0 0;}
+.public-question a {color:var(--clinic-green);}
+@media(max-width:900px) { .public-grid.three {grid-template-columns:repeat(2,minmax(0,1fr));} .contact-grid {grid-template-columns:repeat(2,minmax(0,1fr));} .public-hero-grid,.public-story {grid-template-columns:1fr;} .public-hero-photo {height:260px;} }
+@media(max-width:600px) { .public-hero {padding:24px 0;} .public-hero-photo {height:200px;} .public-grid.three,.contact-grid,.contact-panels {grid-template-columns:1fr;} .public-banner {flex-direction:column;align-items:stretch;padding:20px;} .public-content {padding:26px 0;} .public-hero .clinic-btn {font-size:16px;} .public-card-body,.public-value,.public-location,.public-question {padding:20px;} }

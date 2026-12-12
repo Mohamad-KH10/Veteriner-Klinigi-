@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Hizmetler";
+    var icons = Url.Content("~/images/clinic/icons.svg");
+    // Örnek hizmetler: ileride veritabanından okunacak.
+    var services = new (string Icon, string Name, string Image, string Description, string Detail)[]
+    {
+        ("stethoscope", "Genel Muayene", "genel-muayene", "Evcil dostunuzun genel sağlık durumunu değerlendiriyor, düzenli kontrollerle olası sağlık sorunlarının erken fark edilmesini hedefliyoruz.", "Genel sağlık kontrolü ve muayene"),
+        ("syringe", "Aşılama", "asilama", "Yaşa ve sağlık durumuna uygun aşı planı ile evcil hayvanınızın bulaşıcı hastalıklara karşı korunmasına destek oluyoruz.", "Aşı planı ve takibi"),
+        ("scissors", "Kısırlaştırma", "kisirlastirma", "Muayene, ameliyat öncesi değerlendirme ve operasyon sonrası bakım ile kısırlaştırma sürecini planlıyoruz.", "Cerrahi değerlendirme ve bakım"),
+        ("tooth", "Diş Sağlığı", "dis-sagligi", "Ağız ve diş muayenesi, diş taşı temizliği ve koruyucu bakım ile evcil dostunuzun ağız sağlığını destekliyoruz.", "Ağız ve diş bakımı"),
+        ("microscope", "Laboratuvar", "laboratuvar", "Kan ve diğer gerekli örneklerin incelenmesiyle tanı ve tedavi süreçlerine yardımcı oluyoruz.", "Tahlil ve tanı desteği"),
+        ("bed", "Yatılı Tedavi", "yatili-tedavi", "Gerekli durumlarda klinik ortamında gözlem, düzenli takip ve veteriner hekim kontrolünde bakım sağlıyoruz.", "Klinik gözlem ve takip"),
+        ("grooming", "Bakım ve Kuaför", "bakim-kuafor", "Tüy bakımı, tarama, tırnak kesimi ve hijyen uygulamalarını evcil hayvanınızın ihtiyaçlarına göre planlıyoruz.", "Temizlik ve kişisel bakım"),
+        ("bowl", "Beslenme Danışmanlığı", "beslenme", "Yaş, kilo, yaşam tarzı ve sağlık durumuna uygun beslenme önerileriyle dengeli bir yaşamı destekliyoruz.", "Beslenme planı ve kilo takibi")
+    };
+}
+
+<div class="clinic-service-page">
+    <section class="svc-hero" aria-labelledby="servicesTitle">
+        <div class="clinic-wrap svc-hero-inner">
+            <div class="svc-intro">
+                <div class="svc-breadcrumb"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a><span>/</span><span>Hizmetler</span></div>
+                <div class="svc-eyebrow"><svg aria-hidden="true"><use href="@(icons + "#paw")" /></svg> EVCİL DOSTLARIMIZ İÇİN</div>
+                <h1 id="servicesTitle">Hizmetlerimiz</h1>
+                <p>Sağlıklı ve mutlu bir yaşam için evcil dostlarınızın ihtiyaç duyduğu veterinerlik hizmetlerini keşfedin.</p>
+                <a class="clinic-btn solid-btn" href="#hizmet-listesi"><svg aria-hidden="true"><use href="@(icons + "#stethoscope")" /></svg>Hizmetleri İncele</a>
+            </div>
+            <img class="svc-hero-photo" src="~/images/clinic/services/genel-muayene.webp" alt="Bir veteriner hekim köpeği muayene ediyor" />
+        </div>
+    </section>
+
+    <section class="clinic-wrap svc-content" id="hizmet-listesi" aria-labelledby="serviceListTitle">
+        <div class="svc-section-head">
+            <div><h2 id="serviceListTitle">Tüm Hizmetler</h2><p>Koruyucu sağlık, tanı, tedavi ve bakım hizmetleri.</p></div>
+            <span class="svc-count">@services.Length hizmet</span>
+        </div>
+        <div class="svc-grid">
+            @foreach (var service in services)
+            {
+                var photo = Url.Content("~/images/clinic/services/" + service.Image + ".webp");
+                <article class="svc-card">
+                    <div class="svc-image-wrap">
+                        <img src="@photo" alt="@service.Name hizmetini gösteren temsili görsel" loading="lazy" />
+                        <span class="svc-icon"><svg aria-hidden="true"><use href="@(icons + "#" + service.Icon)" /></svg></span>
+                    </div>
+                    <div class="svc-card-body">
+                        <h3>@service.Name</h3>
+                        <p>@service.Description</p>
+                        <div class="svc-detail"><svg aria-hidden="true"><use href="@(icons + "#shield")" /></svg>@service.Detail</div>
+                        <a class="clinic-btn outline-btn svc-book" asp-controller="Account" asp-action="Login">Randevu için giriş yap <svg aria-hidden="true"><use href="@(icons + "#arrow-right")" /></svg></a>
+                    </div>
+                </article>
+            }
+        </div>
+        <p class="svc-note">Hizmet içerikleri ve görseller temsilidir. Ücret ve süre bilgileri sistem hazır olduğunda eklenecektir.</p>
+        <div class="svc-banner">
+            <div><h2>Dostunuzun sağlığı için ilk adımı atın.</h2><p>Hesabınızla giriş yaparak randevu işlemlerine başlayabileceksiniz.</p></div>
+            <a class="clinic-btn solid-btn" asp-controller="Account" asp-action="Login"><svg aria-hidden="true"><use href="@(icons + "#login")" /></svg>Giriş Yap</a>
+        </div>
+    </section>
+</div>

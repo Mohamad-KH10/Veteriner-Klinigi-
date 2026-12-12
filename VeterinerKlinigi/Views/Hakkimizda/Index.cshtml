@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Hakkımızda";
+    var icons = Url.Content("~/images/clinic/icons.svg");
+    var values = new (string Icon, string Title, string Description)[]
+    {
+        ("stethoscope", "Özenli Sağlık Hizmeti", "Her evcil hayvanın sağlık ihtiyaçlarına uygun değerlendirme ve düzenli takip."),
+        ("heart", "Sevgi ve Şefkat", "Hayvanların konforunu ve iyilik hâlini ön planda tutan yaklaşım."),
+        ("shield", "Güven ve Şeffaflık", "Muayene ve bakım süreçlerinde açık iletişim ve anlaşılır bilgilendirme.")
+    };
+}
+<div class="public-page">
+    <section class="public-hero">
+        <div class="clinic-wrap public-hero-grid">
+            <div>
+                <div class="public-crumb"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a> / Hakkımızda</div>
+                <div class="public-kicker"><svg aria-hidden="true"><use href="@(icons + "#paw")" /></svg> BİZ KİMİZ?</div>
+                <h1>Dostlarınız bizim için değerli.</h1>
+                <p>Veteriner Kliniği olarak amacımız, evcil dostların sağlığını korumak ve hayvan sahiplerinin bakım süreçlerini kolaylaştırmaktır.</p>
+                <a class="clinic-btn solid-btn" asp-controller="Hizmetler" asp-action="Index">Hizmetlerimizi Keşfedin <svg aria-hidden="true"><use href="@(icons + "#arrow-right")" /></svg></a>
+            </div>
+            <img class="public-hero-photo" src="~/images/clinic/hero-animals.webp" alt="Veteriner kliniğinde bir kedi ve köpek" />
+        </div>
+    </section>
+    <section class="clinic-wrap public-content">
+        <div class="public-story">
+            <img src="~/images/clinic/services/genel-muayene.webp" alt="Veteriner hekim bir köpeğin sağlık kontrolünü yapıyor" loading="lazy" />
+            <div><div class="public-kicker">YAKLAŞIMIMIZ</div><h2>Sağlıklı patiler, mutlu yaşamlar</h2><p>Koruyucu sağlık hizmetlerinden muayene ve tedavi süreçlerine kadar evcil hayvanların ihtiyaçlarına bütüncül bir yaklaşım benimsiyoruz. Hayvan sahiplerinin doğru bilgiye ulaşmasını ve bakım süreçlerini kolayca takip edebilmesini hedefliyoruz.</p><p>Dijital randevu, hayvan kayıtları ve aşı takibi gibi özelliklerle veterinerlik hizmetlerine erişimi kolaylaştırmayı amaçlıyoruz.</p></div>
+        </div>
+        <div class="public-heading"><h2>Değerlerimiz</h2><p>Her adımda evcil dostlarımızın iyiliğini düşünürüz.</p></div>
+        <div class="public-grid three">
+            @foreach (var value in values)
+            {
+                <article class="public-card public-value"><span class="public-value-icon"><svg aria-hidden="true"><use href="@(icons + "#" + value.Icon)" /></svg></span><h3>@value.Title</h3><p>@value.Description</p></article>
+            }
+        </div>
+        <div class="public-banner"><div><h2>Ekibimizi tanıyın</h2><p>Veteriner hekimlik alanları ve sunduğumuz hizmetler hakkında bilgi alın.</p></div><a class="clinic-btn solid-btn" asp-controller="Veterinerler" asp-action="Index">Veterinerlerimiz <svg aria-hidden="true"><use href="@(icons + "#arrow-right")" /></svg></a></div>
+    </section>
+</div>

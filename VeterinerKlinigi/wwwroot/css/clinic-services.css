@@ -1,0 +1,36 @@
+/* Hizmetler sayfası: yalnızca bu sayfaya uygulanır. */
+.clinic-service-page { background:#fff; color:var(--clinic-ink); }
+.svc-hero { background:linear-gradient(115deg,#eaf6f3 0%,#f4faf8 55%,#d7ebe7 100%); padding:36px 0; }
+.svc-hero-inner { display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:clamp(28px,5vw,80px); }
+.svc-intro { padding:10px 0 15px; }
+.svc-breadcrumb { display:flex; align-items:center; gap:10px; color:#526d6c; font-size:14px; margin:0 0 26px; }
+.svc-breadcrumb a { color:var(--clinic-green); text-decoration:none; }
+.svc-eyebrow { display:flex; align-items:center; gap:8px; color:var(--clinic-green); font-size:13px; font-weight:750; letter-spacing:1.7px; margin-bottom:10px; }
+.svc-hero h1 { font-size:clamp(36px,4.1vw,64px); line-height:1.08; letter-spacing:-1.5px; font-weight:800; margin:0 0 16px; }
+.svc-hero p { color:#365455; font-size:clamp(16px,1.35vw,21px); line-height:1.55; max-width:590px; margin:0 0 24px; }
+.svc-hero-photo { display:block; width:100%; height:clamp(230px,23vw,350px); object-fit:cover; object-position:center; border-radius:20px; box-shadow:0 10px 26px #143f4220; }
+.svc-content { padding:35px 0 42px; }
+.svc-section-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:23px; }
+.svc-section-head h2 { font-size:clamp(25px,2.1vw,34px); font-weight:800; margin:0 0 5px; }
+.svc-section-head p { margin:0; color:#526969; font-size:15px; }
+.svc-count { background:#eaf5f2; border:1px solid #d7e9e5; border-radius:30px; padding:8px 15px; font-weight:650; white-space:nowrap; color:var(--clinic-green); }
+.svc-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+.svc-card { display:flex; flex-direction:column; min-width:0; background:#fff; border:1px solid #dce9e6; border-radius:18px; overflow:hidden; box-shadow:0 4px 14px #143f420b; }
+.svc-image-wrap { position:relative; }
+.svc-image-wrap > img { width:100%; height:clamp(145px,13vw,210px); display:block; object-fit:cover; }
+.svc-image-wrap .svc-icon { position:absolute; bottom:-19px; left:18px; width:47px; height:47px; background:var(--clinic-green); border:3px solid #fff; border-radius:12px; display:grid; place-items:center; color:white; }
+.svc-image-wrap .svc-icon svg { width:25px; height:25px; }
+.svc-card-body { display:flex; flex-direction:column; flex:1; padding:30px 18px 18px; }
+.svc-card-body h3 { font-size:clamp(18px,1.35vw,22px); font-weight:780; margin:0 0 10px; }
+.svc-card-body p { font-size:14.5px; line-height:1.55; color:#526568; margin:0 0 15px; flex:1; }
+.svc-detail { display:flex; align-items:center; gap:7px; color:#267367; font-size:12.5px; font-weight:650; margin:0 0 15px; padding:10px 0; border-top:1px solid #e5edeb; }
+.svc-detail svg { flex-shrink:0; }
+.svc-card-body .svc-book { font-size:13px; padding:11px 9px; justify-content:space-between; gap:6px; width:100%; border-radius:8px; }
+.svc-note { color:#657575; font-size:13px; margin:18px 0 25px; }
+.svc-banner { background:#e7f4ef; padding:25px 30px; border-radius:18px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.svc-banner h2 { font-size:clamp(20px,1.8vw,28px); font-weight:750; margin:0 0 7px; }
+.svc-banner p { margin:0; color:#44605e; }
+.svc-banner .clinic-btn { white-space:nowrap; }
+@media(max-width:1150px) { .svc-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;} }
+@media(max-width:800px) { .svc-grid {grid-template-columns:repeat(2,minmax(0,1fr));} .svc-hero-inner {grid-template-columns:1fr;} .svc-hero-photo {height:260px;} }
+@media(max-width:520px) { .svc-grid {grid-template-columns:1fr;} .svc-hero {padding:22px 0;} .svc-hero-photo {height:200px;} .svc-image-wrap > img {height:200px;} .svc-banner {align-items:stretch;flex-direction:column;padding:20px;} .svc-count {font-size:12px;} .svc-section-head {align-items:flex-start;} }
