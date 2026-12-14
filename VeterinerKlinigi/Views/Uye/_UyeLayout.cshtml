@@ -1,0 +1,10 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/css/clinic-uye.css" asp-append-version="true" />
+<div class="vp-shell uye-shell">
+    <partial name="_UyeSidebar" />
+    <div class="vp-content uye-content">
+        @RenderBody()
+    </div>
+</div>

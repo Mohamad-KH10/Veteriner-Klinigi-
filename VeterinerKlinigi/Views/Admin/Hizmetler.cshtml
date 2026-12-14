@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Hizmet Yönetimi";
+    Layout = "/Views/Admin/_AdminLayout.cshtml";
+    var mode = ViewData["Islem"] as string ?? "liste";
+}
+<div class="vp-breadcrumb"><a asp-controller="Admin" asp-action="Index">Panel</a> / Hizmet Yönetimi</div>
+<header class="adm-heading"><div><span class="vp-eyebrow">YÖNETİM PANELİ</span><h1>Hizmet Yönetimi</h1><p>Klinikte sunulan hizmetlerin fiyat ve süre bilgilerini yönetin.</p></div><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Index">← Genel Bakış</a></header>
+<div class="adm-notice"><strong>Tasarım önizlemesi</strong><span>Bu ekran henüz veritabanına bağlı değildir. Örnek bilgiler gerçek kayıt değildir; kaydetme ve silme işlemleri devre dışıdır.</span></div>
+@if (mode == "liste")
+{
+<section class="adm-panel "><div class="adm-panel-head"><div><h2>Hizmet Yönetimi Listesi</h2><p>Tablo düzeni ve işlem bağlantıları.</p></div></div><div class="adm-toolbar"><span class="adm-example">Örnek kayıtlar · tasarım amaçlı</span><a class="adm-btn adm-primary" asp-controller="Admin" asp-action="Hizmetler" asp-route-islem="ekle">+ Yeni Ekle</a></div><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th scope="col">Hizmet</th><th scope="col">Süre</th><th scope="col">Ücret</th><th scope="col">Durum</th><th scope="col">İşlemler</th></tr></thead><tbody><tr><td>Genel Muayene</td><td>30 dk</td><td>₺750,00</td><td><span class="adm-tag">Aktif</span></td><td><div class="adm-row-actions"><a class="adm-text-btn" asp-controller="Admin" asp-action="Hizmetler" asp-route-islem="detay">Detay</a><a class="adm-text-btn" asp-controller="Admin" asp-action="Hizmetler" asp-route-islem="duzenle">Düzenle</a><a class="adm-text-btn adm-danger-text" asp-controller="Admin" asp-action="Hizmetler" asp-route-islem="sil">Sil</a></div></td></tr></tbody></table></div></section>
+}
+else if (mode == "ekle")
+{
+<section class="adm-panel "><div class="adm-panel-head"><div><h2>Hizmet Ekle</h2><p>Yeni kayıt formu (önizleme).</p></div></div><div class="adm-fields"><div class="adm-field"><label for="HizmetAdi">Hizmet Adı</label><input id="HizmetAdi" name="HizmetAdi" type="text" placeholder="Örn. Genel Muayene" value=""  /></div><div class="adm-field"><label for="Sure">Süre (dakika)</label><input id="Sure" name="Sure" type="number" placeholder="" value="" min="1" /></div><div class="adm-field"><label for="Ucret">Ücret (₺)</label><input id="Ucret" name="Ucret" type="number" placeholder="" value="" min="0" step="0.01" /></div><div class="adm-field"><label for="Durum">Durum</label><select id="Durum" name="Durum" ><option value="aktif">Aktif</option><option value="pasif">Pasif</option></select></div><div class="adm-field"><label for="Aciklama">Açıklama</label><textarea id="Aciklama" name="Aciklama" rows="3" placeholder="" ></textarea></div></div><div class="adm-actions"><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Hizmetler">İptal</a><button type="button" class="adm-btn adm-primary" disabled>Kaydet</button></div></section>
+}
+else if (mode == "duzenle")
+{
+<section class="adm-panel "><div class="adm-panel-head"><div><h2>Hizmet Düzenle</h2><p>Örnek kayıt düzenleme formu.</p></div></div><div class="adm-fields"><div class="adm-field"><label for="HizmetAdi">Hizmet Adı</label><input id="HizmetAdi" name="HizmetAdi" type="text" placeholder="Örn. Genel Muayene" value="Genel Muayene"  /></div><div class="adm-field"><label for="Sure">Süre (dakika)</label><input id="Sure" name="Sure" type="number" placeholder="" value="30" min="1" /></div><div class="adm-field"><label for="Ucret">Ücret (₺)</label><input id="Ucret" name="Ucret" type="number" placeholder="" value="750" min="0" step="0.01" /></div><div class="adm-field"><label for="Durum">Durum</label><select id="Durum" name="Durum" ><option value="aktif">Aktif</option><option value="pasif">Pasif</option></select></div><div class="adm-field"><label for="Aciklama">Açıklama</label><textarea id="Aciklama" name="Aciklama" rows="3" placeholder="" >Genel sağlık kontrolü</textarea></div></div><div class="adm-actions"><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Hizmetler">İptal</a><button type="button" class="adm-btn adm-primary" disabled>Değişiklikleri Kaydet</button></div></section>
+}
+else if (mode == "sil")
+{
+<section class="adm-panel "><div class="adm-panel-head"><div><h2>Hizmet Sil</h2><p>Silme işlemi onayı.</p></div></div><div class="adm-delete"><strong>Bu örnek kaydı silmek istediğinizden emin misiniz?</strong><p>Gerçek silme işlemi henüz etkin değildir.</p></div><div class="adm-actions"><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Hizmetler">Vazgeç</a><button type="button" class="adm-btn adm-danger" disabled>Sil</button></div></section>
+}
+else
+{
+<section class="adm-panel "><div class="adm-panel-head"><div><h2>Hizmet Detayı</h2><p>Örnek kayıt bilgileri.</p></div></div><dl class="adm-detail"><div><dt>Hizmet</dt><dd>Genel Muayene</dd></div><div><dt>Süre</dt><dd>30 dakika</dd></div><div><dt>Ücret</dt><dd>₺750,00</dd></div><div><dt>Açıklama</dt><dd>Genel sağlık kontrolü</dd></div></dl><div class="adm-actions"><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Hizmetler">Listeye Dön</a></div></section>
+}

@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Muayene Notları";
+    Layout = "/Views/Veteriner/_VeterinerLayout.cshtml";
+}
+<div class="vp-breadcrumb"><a asp-controller="Veteriner" asp-action="Index">Veteriner Paneli</a> / Muayene Notları</div>
+<header class="vet-heading"><div><span class="vp-eyebrow">VETERİNER HEKİM</span><h1>Muayene Notları</h1><p>Tamamlanan randevuların muayene geçmişini inceleyin ve notlarını düzenleyin.</p></div></header>
+<div class="vet-notice" role="note"><strong>Tasarım önizlemesi</strong><span>Bu ekrandaki bilgiler örnektir. Veritabanına bağlı değildir. Veri değiştiren işlemler sonraki aşamada etkinleştirilecektir.</span></div>
+<section class="vet-panel"><div class="vet-panel-head"><div><h2>Tamamlanan muayeneler</h2><p>Sadece ilgili veterinerin tamamlanan randevuları için not ekleme işlemi açılacaktır.</p></div></div><div class="vet-table-wrap"><table class="vet-table"><caption>Örnek kayıtlar — gerçek hasta bilgisi değildir</caption><thead><tr><th scope="col">Tarih</th><th scope="col">Hayvan</th><th scope="col">Hizmet</th><th scope="col">Durum</th><th scope="col">Not</th><th scope="col">İşlem</th></tr></thead><tbody><tr><td>10.12.2026</td><td>Karabaş</td><td>Genel Muayene</td><td><span class="vet-tag ">Tamamlandı</span></td><td>Not eklenmedi</td><td><a class="vet-text-btn" href="#not-ekle">Not Ekle</a></td></tr><tr><td>08.12.2026</td><td>Pamuk</td><td>Genel Muayene</td><td><span class="vet-tag ">Tamamlandı</span></td><td>Örnek kayıt</td><td><a class="vet-text-btn" href="#not-detay">Görüntüle</a> / <a class="vet-text-btn" href="#not-duzenle">Düzenle</a></td></tr></tbody></table></div></section>
+<details class="vet-panel vet-form-section" id="not-ekle"><summary>Yeni muayene notu — örnek</summary><dl class="vet-detail"><div><dt>Randevu</dt><dd>10.12.2026 14:00</dd></div><div><dt>Hayvan</dt><dd>Karabaş</dd></div><div><dt>Hizmet</dt><dd>Genel Muayene</dd></div><div><dt>Durum</dt><dd>Tamamlandı</dd></div></dl><div class="vet-fields"><div class="vet-field"><label for="ExamNote">Muayene notu</label><textarea id="ExamNote" name="ExamNote" rows="4" maxlength="2000" placeholder="Muayene bulguları ve takip bilgileri" required></textarea></div></div><div class="vet-actions"><button type="button" class="vet-btn vet-primary" disabled>Muayene Notunu Kaydet</button></div></details>
+<details class="vet-panel vet-form-section" id="not-detay"><summary>Kayıtlı muayene notu — örnek</summary><dl class="vet-detail"><div><dt>Tarih</dt><dd>08.12.2026</dd></div><div><dt>Hayvan</dt><dd>Pamuk</dd></div><div><dt>Not</dt><dd>Bu metin yalnızca arayüz örneğidir. Gerçek tıbbi kayıt değildir.</dd></div></dl></details>
+<details class="vet-panel vet-form-section" id="not-duzenle"><summary>Muayene notunu düzenle — örnek</summary><div class="vet-fields"><div class="vet-field"><label for="EditExamNote">Muayene notu</label><textarea id="EditExamNote" name="EditExamNote" rows="4" maxlength="2000" placeholder="Mevcut muayene notunu düzenleyin" required></textarea></div></div><div class="vet-actions"><button type="button" class="vet-btn vet-primary" disabled>Değişiklikleri Kaydet</button></div></details>
+<script>
+(function () {
+    function openDetail() {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target && target.tagName === 'DETAILS') { target.open = true; }
+    }
+    window.addEventListener('hashchange', openDetail);
+    document.addEventListener('click', function (event) {
+        const link = event.target.closest('a[href^="#"]');
+        if (link) { const target = document.getElementById(link.hash.slice(1)); if (target && target.tagName === 'DETAILS') target.open = true; }
+    });
+    openDetail();
+})();
+</script>

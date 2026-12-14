@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+    Layout = "/Views/Admin/_AdminLayout.cshtml";
+    var mode = ViewData["Islem"] as string ?? "liste";
+}
+<div class="vp-breadcrumb"><a asp-controller="Admin" asp-action="Index">Panel</a> / Kullanıcı Yönetimi</div>
+<header class="adm-heading"><div><span class="vp-eyebrow">YÖNETİM PANELİ</span><h1>Kullanıcı Yönetimi</h1><p>Üye ve veteriner hesaplarının yönetim ekranı.</p></div><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Index">← Genel Bakış</a></header>
+<div class="adm-notice"><strong>Tasarım önizlemesi</strong><span>Bu ekran henüz veritabanına bağlı değildir. Örnek bilgiler gerçek kayıt değildir; kaydetme ve silme işlemleri devre dışıdır.</span></div>
+@if (mode == "liste")
+{
+<section class="adm-panel "><div class="adm-panel-head"><div><h2>Kullanıcı Yönetimi Listesi</h2><p>Tablo düzeni ve işlem bağlantıları.</p></div></div><div class="adm-toolbar"><span class="adm-example">Örnek kayıtlar · tasarım amaçlı</span></div><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th scope="col">E-posta</th><th scope="col">Rol</th><th scope="col">Durum</th><th scope="col">İşlemler</th></tr></thead><tbody><tr><td>uye@example.test</td><td>Üye</td><td><span class="adm-tag">Aktif</span></td><td><div class="adm-row-actions"><a class="adm-text-btn" asp-controller="Admin" asp-action="Kullanicilar" asp-route-islem="detay">Detay</a><a class="adm-text-btn" asp-controller="Admin" asp-action="Kullanicilar" asp-route-islem="duzenle">Düzenle</a></div></td></tr></tbody></table></div></section>
+}
+else if (mode == "duzenle")
+{
+<section class="adm-panel "><div class="adm-panel-head"><div><h2>Kullanıcı Düzenle</h2><p>Örnek kayıt düzenleme formu.</p></div></div><div class="adm-fields"><div class="adm-field"><label for="Eposta">E-posta</label><input id="Eposta" name="Eposta" type="email" placeholder="" value="uye@example.test"  /></div><div class="adm-field"><label for="Rol">Rol</label><select id="Rol" name="Rol" ><option value="uye">Üye</option><option value="veteriner">Veteriner</option></select></div><div class="adm-field"><label for="HesapDurumu">Hesap Durumu</label><select id="HesapDurumu" name="HesapDurumu" ><option value="aktif">Aktif</option><option value="pasif">Pasif</option></select></div></div><p class="adm-hint">Hesap işlemleri Identity üzerinden gerçekleştirilecektir. Yönetici yetkisi bu formdan atanmaz.</p><div class="adm-actions"><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Kullanicilar">İptal</a><button type="button" class="adm-btn adm-primary" disabled>Değişiklikleri Kaydet</button></div></section>
+}
+else
+{
+<section class="adm-panel "><div class="adm-panel-head"><div><h2>Kullanıcı Detayı</h2><p>Örnek kayıt bilgileri.</p></div></div><dl class="adm-detail"><div><dt>E-posta</dt><dd>uye@example.test</dd></div><div><dt>Rol</dt><dd>Üye</dd></div><div><dt>Durum</dt><dd>Aktif</dd></div></dl><div class="adm-actions"><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Kullanicilar">Listeye Dön</a></div></section>
+}

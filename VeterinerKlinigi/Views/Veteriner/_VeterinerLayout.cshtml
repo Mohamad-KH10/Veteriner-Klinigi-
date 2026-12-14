@@ -1,0 +1,10 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/css/clinic-veteriner.css" asp-append-version="true" />
+<div class="vp-shell vet-shell">
+    <partial name="_VeterinerSidebar" />
+    <div class="vp-content vet-content">
+        @RenderBody()
+    </div>
+</div>

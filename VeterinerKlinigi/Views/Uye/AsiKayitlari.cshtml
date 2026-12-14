@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Aşı Kayıtları";
+    Layout = "/Views/Uye/_UyeLayout.cshtml";
+}
+<div class="vp-breadcrumb"><a asp-controller="Uye" asp-action="Index">Üye Paneli</a> / Aşı Kayıtları</div>
+<header class="uye-heading"><div><span class="vp-eyebrow">HAYVAN SAHİBİ</span><h1>Aşı Kayıtları</h1><p>Aşı geçmişini ve yaklaşan doz tarihlerini görüntüleyin.</p></div></header>
+<div class="uye-notice" role="note"><strong>Tasarım önizlemesi</strong><span>Bu ekrandaki kayıtlar örnektir. Henüz veritabanından okunmuyor; kayıt, değişiklik ve silme işlemleri sonraki aşamada etkinleştirilecektir.</span></div>
+<section class="uye-panel"><div class="uye-panel-head"><div><h2>Aşı takvimi</h2><p>Evcil dostlarınıza ait aşı kayıtları.</p></div></div>
+<div class="uye-toolbar"><div class="uye-field"><label for="FilterPet">Hayvan filtresi</label><select id="FilterPet" name="FilterPet" ><option>Tümü</option><option>Pamuk</option><option>Karabaş</option></select></div><a class="uye-btn uye-primary" href="#asi-ekle">+ Aşı Kaydı Ekle</a></div><div class="uye-table-wrap"><table class="uye-table"><caption>Örnek kayıtlar — gerçek veriler değildir.</caption><thead><tr><th scope="col">Hayvan</th><th scope="col">Aşı</th><th scope="col">Uygulama tarihi</th><th scope="col">Sonraki doz</th><th scope="col">İşlemler</th></tr></thead><tbody><tr><td>Pamuk</td><td>Karma aşı</td><td>10.11.2026</td><td>10.11.2027</td><td><a class="uye-text-btn" href="#asi-duzenle">Düzenle</a> · <a class="uye-text-btn uye-danger-text" href="#asi-sil">Sil</a></td></tr><tr><td>Karabaş</td><td>Kuduz aşısı</td><td>18.09.2026</td><td>18.09.2027</td><td><span class="uye-example">Örnek satır</span></td></tr></tbody></table></div>
+</section><details class="uye-panel uye-form-section" id="asi-ekle"><summary>Yeni aşı kaydı — form tasarımı</summary><div class="uye-fields"><div class="uye-field"><label for="NewVaxPet">Hayvan</label><select id="NewVaxPet" name="NewVaxPet" required><option>Pamuk</option><option>Karabaş</option></select></div><div class="uye-field"><label for="NewVaxName">Aşı adı</label><input id="NewVaxName" name="NewVaxName" type="text" maxlength="120" required /></div><div class="uye-field"><label for="NewVaxDate">Uygulama tarihi</label><input id="NewVaxDate" name="NewVaxDate" type="date" required /></div><div class="uye-field"><label for="NewVaxNext">Sonraki doz tarihi</label><input id="NewVaxNext" name="NewVaxNext" type="date" required /></div></div><div class="uye-actions"><button type="button" class="uye-btn uye-primary" disabled>Aşı Kaydını Ekle</button></div></details><details class="uye-panel uye-form-section" id="asi-duzenle"><summary>Aşı kaydı düzenleme — örnek</summary><div class="uye-fields"><div class="uye-field"><label for="EditVaxPet">Hayvan</label><select id="EditVaxPet" name="EditVaxPet" required><option>Pamuk</option><option>Karabaş</option></select></div><div class="uye-field"><label for="EditVaxName">Aşı adı</label><input id="EditVaxName" name="EditVaxName" type="text" maxlength="120" required value="Karma aşı" /></div><div class="uye-field"><label for="EditVaxDate">Uygulama tarihi</label><input id="EditVaxDate" name="EditVaxDate" type="date" required value="2026-11-10" /></div><div class="uye-field"><label for="EditVaxNext">Sonraki doz tarihi</label><input id="EditVaxNext" name="EditVaxNext" type="date" required value="2027-11-10" /></div></div><div class="uye-actions"><button type="button" class="uye-btn uye-primary" disabled>Kaydet</button></div></details><details class="uye-panel uye-form-section" id="asi-sil"><summary>Aşı kaydı silme onayı — örnek</summary><div class="uye-delete">Pamuk — Karma aşı kaydı silinsin mi?</div><div class="uye-actions"><button type="button" class="uye-btn uye-danger" disabled>Sil</button></div></details>
+
+<script>
+(function () {
+    function openDetail() {
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target && target.tagName === 'DETAILS') { target.open = true; target.scrollIntoView({block: 'start'}); }
+    }
+    window.addEventListener('hashchange', openDetail);
+    document.addEventListener('click', function (event) {
+        const link = event.target.closest('a[href^="#"]');
+        if (link) { const target = document.getElementById(link.hash.slice(1)); if (target && target.tagName === 'DETAILS') target.open = true; }
+    });
+    openDetail();
+})();
+</script>

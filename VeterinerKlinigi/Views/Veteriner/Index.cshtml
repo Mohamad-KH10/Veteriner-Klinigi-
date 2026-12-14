@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Veteriner Paneli";
+    Layout = "/Views/Veteriner/_VeterinerLayout.cshtml";
+}
+<div class="vp-breadcrumb">Panel / Genel Bakış</div>
+        <header class="vp-welcome">
+            <div><span class="vp-eyebrow">VETERİNER KLİNİĞİ</span><h1>Veteriner Paneli</h1><p>Muayenelerinizi ve randevularınızı yönetmek için çalışma alanınız.</p></div>
+            <div class="vp-profile"><span class="vp-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/></svg></span><div><strong>Veteriner Hekim</strong><span>@User.Identity?.Name</span></div></div>
+        </header>
+        <div class="vp-section-heading"><div><h2>İşlemler</h2><p>İlgili modülü seçerek çalışma alanınıza ulaşın.</p></div><span class="vp-count">4 modül</span></div>
+        <div class="vp-grid">
+                <article class="vp-card" id="modul-1">
+                    <div class="vp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg></div>
+                    <div class="vp-card-content"><h3>Randevularım</h3><p>Size ait randevuları takip edin</p></div>
+                    <a class="vet-card-link" asp-controller="Veteriner" asp-action="Randevularim">Modülü aç <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="vp-card" id="modul-2">
+                    <div class="vp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
+                    <div class="vp-card-content"><h3>Randevu Onaylama</h3><p>Bekleyen talepleri değerlendirin</p></div>
+                    <a class="vet-card-link" asp-controller="Veteriner" asp-action="RandevuOnaylama">Modülü aç <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="vp-card" id="modul-3">
+                    <div class="vp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                    <div class="vp-card-content"><h3>Müsaitlik Saatlerim</h3><p>Çalışma ve randevu saatlerini düzenleyin</p></div>
+                    <a class="vet-card-link" asp-controller="Veteriner" asp-action="MusaitlikSaatlerim">Modülü aç <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="vp-card" id="modul-4">
+                    <div class="vp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div>
+                    <div class="vp-card-content"><h3>Muayene Notları</h3><p>Muayene kayıtlarını ve hasta notlarını yönetin</p></div>
+                    <a class="vet-card-link" asp-controller="Veteriner" asp-action="MuayeneNotlari">Modülü aç <span aria-hidden="true">→</span></a>
+                </article>
+        </div>
+        <div class="vp-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><strong>Hesabınız doğrulandı.</strong><p>Bu panel yalnızca yetkili kullanıcılar tarafından görüntülenebilir. Modül ekranları hazırdır. Veri işlemleri sonraki aşamada etkinleştirilecektir.</p></div></div>

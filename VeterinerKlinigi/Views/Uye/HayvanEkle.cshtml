@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "Hayvan Ekle";
+    Layout = "/Views/Uye/_UyeLayout.cshtml";
+}
+<div class="vp-breadcrumb"><a asp-controller="Uye" asp-action="Index">Üye Paneli</a> / Hayvan Ekle</div>
+<header class="uye-heading"><div><span class="vp-eyebrow">HAYVAN SAHİBİ</span><h1>Hayvan Ekle</h1><p>Evcil dostunuzun bilgilerini girin.</p></div></header>
+<div class="uye-notice" role="note"><strong>Tasarım önizlemesi</strong><span>Bu ekrandaki kayıtlar örnektir. Henüz veritabanından okunmuyor; kayıt, değişiklik ve silme işlemleri sonraki aşamada etkinleştirilecektir.</span></div>
+<section class="uye-panel"><div class="uye-panel-head"><div><h2>Yeni hayvan kaydı</h2><p>Zorunlu alanları doldurun. Hayvan, oturum açan üyenin hesabına bağlanacaktır.</p></div></div>
+<div class="uye-fields"><div class="uye-field"><label for="NewName">Hayvanın adı</label><input id="NewName" name="NewName" type="text" maxlength="80" required /></div><div class="uye-field"><label for="NewSpecies">Tür</label><select id="NewSpecies" name="NewSpecies" required><option>Kedi</option><option>Köpek</option><option>Kuş</option><option>Diğer</option></select></div><div class="uye-field"><label for="NewBreed">Irk</label><input id="NewBreed" name="NewBreed" type="text" maxlength="80" required /></div><div class="uye-field"><label for="NewBirthDate">Doğum tarihi</label><input id="NewBirthDate" name="NewBirthDate" type="date" required /></div><div class="uye-field"><label for="NewWeight">Kilo (kg)</label><input id="NewWeight" name="NewWeight" type="number" min="0.1" step="0.1" required /></div></div><p class="uye-hint">Bilgiler henüz kaydedilmeyecektir.</p><div class="uye-actions"><a class="uye-btn uye-secondary" asp-controller="Uye" asp-action="Hayvanlarim">Vazgeç</a><button type="button" class="uye-btn uye-primary" disabled>Hayvanı Kaydet</button></div>
+</section>

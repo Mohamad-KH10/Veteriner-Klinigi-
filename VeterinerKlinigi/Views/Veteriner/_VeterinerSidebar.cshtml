@@ -1,0 +1,14 @@
+@{
+    var current = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<aside class="vp-sidebar" aria-label="Panel menüsü">
+        <div class="vp-side-heading"><span>ÇALIŞMA ALANI</span><strong>Veteriner Paneli</strong></div>
+        <nav class="vp-nav">
+            <a asp-controller="Veteriner" asp-action="Index" class="@(current == "Index" ? "vp-active" : "")" aria-current="@(current == "Index" ? "page" : null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5h16v16M2 21h20M9 21v-5h6v5M8 9h2m4 0h2M8 12h2m4 0h2"/></svg><span>Genel Bakış</span></a>
+            <a asp-controller="Veteriner" asp-action="Randevularim" class="@(current == "Randevularim" ? "vp-active" : "")" aria-current="@(current == "Randevularim" ? "page" : null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg><span>Randevularım</span></a>
+            <a asp-controller="Veteriner" asp-action="RandevuOnaylama" class="@(current == "RandevuOnaylama" ? "vp-active" : "")" aria-current="@(current == "RandevuOnaylama" ? "page" : null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Randevu Onaylama</span></a>
+            <a asp-controller="Veteriner" asp-action="MusaitlikSaatlerim" class="@(current == "MusaitlikSaatlerim" ? "vp-active" : "")" aria-current="@(current == "MusaitlikSaatlerim" ? "page" : null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Müsaitlik Saatlerim</span></a>
+            <a asp-controller="Veteriner" asp-action="MuayeneNotlari" class="@(current == "MuayeneNotlari" ? "vp-active" : "")" aria-current="@(current == "MuayeneNotlari" ? "page" : null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span>Muayene Notları</span></a>
+        </nav>
+        <div class="vp-side-note"><strong>Veteriner Kliniği</strong><span>Güvenli kullanıcı alanı</span></div>
+    </aside>
