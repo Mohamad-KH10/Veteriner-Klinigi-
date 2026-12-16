@@ -1,25 +1,88 @@
+@model AsiForm
 @{
     ViewData["Title"] = "Aşı Kayıtları";
     Layout = "/Views/Uye/_UyeLayout.cshtml";
 }
-<div class="vp-breadcrumb"><a asp-controller="Uye" asp-action="Index">Üye Paneli</a> / Aşı Kayıtları</div>
-<header class="uye-heading"><div><span class="vp-eyebrow">HAYVAN SAHİBİ</span><h1>Aşı Kayıtları</h1><p>Aşı geçmişini ve yaklaşan doz tarihlerini görüntüleyin.</p></div></header>
-<div class="uye-notice" role="note"><strong>Tasarım önizlemesi</strong><span>Bu ekrandaki kayıtlar örnektir. Henüz veritabanından okunmuyor; kayıt, değişiklik ve silme işlemleri sonraki aşamada etkinleştirilecektir.</span></div>
-<section class="uye-panel"><div class="uye-panel-head"><div><h2>Aşı takvimi</h2><p>Evcil dostlarınıza ait aşı kayıtları.</p></div></div>
-<div class="uye-toolbar"><div class="uye-field"><label for="FilterPet">Hayvan filtresi</label><select id="FilterPet" name="FilterPet" ><option>Tümü</option><option>Pamuk</option><option>Karabaş</option></select></div><a class="uye-btn uye-primary" href="#asi-ekle">+ Aşı Kaydı Ekle</a></div><div class="uye-table-wrap"><table class="uye-table"><caption>Örnek kayıtlar — gerçek veriler değildir.</caption><thead><tr><th scope="col">Hayvan</th><th scope="col">Aşı</th><th scope="col">Uygulama tarihi</th><th scope="col">Sonraki doz</th><th scope="col">İşlemler</th></tr></thead><tbody><tr><td>Pamuk</td><td>Karma aşı</td><td>10.11.2026</td><td>10.11.2027</td><td><a class="uye-text-btn" href="#asi-duzenle">Düzenle</a> · <a class="uye-text-btn uye-danger-text" href="#asi-sil">Sil</a></td></tr><tr><td>Karabaş</td><td>Kuduz aşısı</td><td>18.09.2026</td><td>18.09.2027</td><td><span class="uye-example">Örnek satır</span></td></tr></tbody></table></div>
-</section><details class="uye-panel uye-form-section" id="asi-ekle"><summary>Yeni aşı kaydı — form tasarımı</summary><div class="uye-fields"><div class="uye-field"><label for="NewVaxPet">Hayvan</label><select id="NewVaxPet" name="NewVaxPet" required><option>Pamuk</option><option>Karabaş</option></select></div><div class="uye-field"><label for="NewVaxName">Aşı adı</label><input id="NewVaxName" name="NewVaxName" type="text" maxlength="120" required /></div><div class="uye-field"><label for="NewVaxDate">Uygulama tarihi</label><input id="NewVaxDate" name="NewVaxDate" type="date" required /></div><div class="uye-field"><label for="NewVaxNext">Sonraki doz tarihi</label><input id="NewVaxNext" name="NewVaxNext" type="date" required /></div></div><div class="uye-actions"><button type="button" class="uye-btn uye-primary" disabled>Aşı Kaydını Ekle</button></div></details><details class="uye-panel uye-form-section" id="asi-duzenle"><summary>Aşı kaydı düzenleme — örnek</summary><div class="uye-fields"><div class="uye-field"><label for="EditVaxPet">Hayvan</label><select id="EditVaxPet" name="EditVaxPet" required><option>Pamuk</option><option>Karabaş</option></select></div><div class="uye-field"><label for="EditVaxName">Aşı adı</label><input id="EditVaxName" name="EditVaxName" type="text" maxlength="120" required value="Karma aşı" /></div><div class="uye-field"><label for="EditVaxDate">Uygulama tarihi</label><input id="EditVaxDate" name="EditVaxDate" type="date" required value="2026-11-10" /></div><div class="uye-field"><label for="EditVaxNext">Sonraki doz tarihi</label><input id="EditVaxNext" name="EditVaxNext" type="date" required value="2027-11-10" /></div></div><div class="uye-actions"><button type="button" class="uye-btn uye-primary" disabled>Kaydet</button></div></details><details class="uye-panel uye-form-section" id="asi-sil"><summary>Aşı kaydı silme onayı — örnek</summary><div class="uye-delete">Pamuk — Karma aşı kaydı silinsin mi?</div><div class="uye-actions"><button type="button" class="uye-btn uye-danger" disabled>Sil</button></div></details>
-
-<script>
-(function () {
-    function openDetail() {
-        const target = document.getElementById(window.location.hash.slice(1));
-        if (target && target.tagName === 'DETAILS') { target.open = true; target.scrollIntoView({block: 'start'}); }
-    }
-    window.addEventListener('hashchange', openDetail);
-    document.addEventListener('click', function (event) {
-        const link = event.target.closest('a[href^="#"]');
-        if (link) { const target = document.getElementById(link.hash.slice(1)); if (target && target.tagName === 'DETAILS') target.open = true; }
-    });
-    openDetail();
-})();
-</script>
+<div class="vp-breadcrumb">
+<a asp-action="Index">Panel</a> / Aşı Kayıtları</div>
+<header class="cf-heading">
+<div>
+<span class="vp-eyebrow">VETERİNER KLİNİĞİ</span>
+<h1>Aşı Kayıtları</h1>
+<p>Evcil hayvanlarınızın aşı geçmişi ve yaklaşan dozları.</p>
+</div>
+<a class="cf-btn secondary" asp-action="Index">← Genel Bakış</a>
+</header>
+@{ var items = (List<AsiDto>)ViewBag.Items; }<section class="cf-card">
+<h2>Aşı geçmişi</h2>@if (!items.Any()) { <p class="cf-empty">Henüz kayıt bulunmuyor.</p> }
+else {
+<div class="cf-table-wrap">
+<table class="cf-table">
+<thead>
+<tr>
+<th scope="col">Hayvan</th>
+<th scope="col">Aşı</th>
+<th scope="col">Yapıldığı Tarih</th>
+<th scope="col">Sonraki Doz</th>
+<th scope="col">İşlemler</th>
+</tr>
+</thead>
+<tbody>
+@foreach (var item in items) { <tr>
+<td>@item.Hayvan</td>
+<td>@item.AsiAdi</td>
+<td>@item.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+<td>@(item.SonrakiDoz?.ToString("dd.MM.yyyy") ?? "—")</td>
+<td>
+<div class="cf-row-actions">
+<a class="cf-btn secondary small" asp-action="AsiKayitlari" asp-route-id="@item.Id" asp-fragment="edit-form">Düzenle</a>
+<form asp-action="AsiSil" method="post" data-confirm="Bu kaydı silmek istediğinizden emin misiniz?">
+<input type="hidden" name="id" value="@item.Id"/>
+<button class="cf-btn danger small" type="submit">Sil</button>
+</form>
+</div>
+</td>
+</tr> }
+</tbody>
+</table>
+</div> }</section>
+<section class="cf-card">
+<h2>@(Model.Id == 0 ? "Aşı kaydı ekle" : "Aşı kaydını düzenle")</h2>
+<form id="edit-form" asp-action="AsiKaydet" method="post" >
+<div asp-validation-summary="All" class="text-danger">
+</div>
+<input asp-for="Id" type="hidden" />
+<div class="cf-fields">
+<div class="cf-field">
+<label asp-for="HayvanId">Evcil Hayvan</label>
+<select asp-for="HayvanId" asp-items="ViewBag.Hayvanlar">
+<option value="">Seçiniz</option>
+</select>
+<span asp-validation-for="HayvanId">
+</span>
+</div>
+<div class="cf-field">
+<label asp-for="AsiAdi">Aşı Adı</label>
+<input asp-for="AsiAdi" />
+<span asp-validation-for="AsiAdi">
+</span>
+</div>
+<div class="cf-field">
+<label asp-for="YapildigiTarih">Yapıldığı Tarih</label>
+<input asp-for="YapildigiTarih" type="date" required asp-format="{0:yyyy-MM-dd}"/>
+<span asp-validation-for="YapildigiTarih">
+</span>
+</div>
+<div class="cf-field">
+<label asp-for="SonrakiDoz">Sonraki Doz</label>
+<input asp-for="SonrakiDoz" type="date" asp-format="{0:yyyy-MM-dd}"/>
+<span asp-validation-for="SonrakiDoz">
+</span>
+</div>
+</div>
+<div class="cf-actions">
+<button type="submit" class="cf-btn">Kaydet</button>
+<a asp-action="AsiKayitlari" class="cf-btn secondary">Vazgeç</a>
+</div>
+</form>
+</section>

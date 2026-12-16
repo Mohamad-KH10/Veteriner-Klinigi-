@@ -1,23 +1,13 @@
+@model List<Hizmet>
 @{
     ViewData["Title"] = "Ana Sayfa";
     var icons = Url.Content("~/images/clinic/icons.svg");
-    var services = new (string Icon, string Name)[]
-    {
-        ("stethoscope", "Genel Muayene"),
-        ("syringe", "Aşılama"),
-        ("scissors", "Kısırlaştırma"),
-        ("tooth", "Diş Sağlığı"),
-        ("microscope", "Laboratuvar"),
-        ("bed", "Yatılı Tedavi"),
-        ("grooming", "Bakım ve Kuaför"),
-        ("bowl", "Beslenme Danışmanlığı")
-    };
     var features = new (string Icon, string Title, string Text)[]
     {
         ("calendar", "Online Randevu", "Hızlı ve kolay randevu oluşturun."),
         ("paw", "Evcil Hayvan Kaydı", "Dostunuzun bilgilerini kaydedin."),
         ("syringe", "Aşı Takibi", "Aşı ve sağlık takviminizi yönetin."),
-        ("bell", "Hatırlatmalar", "Aşı ve kontrol zamanı için bildirim alın.")
+        ("bell", "Aşı Takvimi", "Yaklaşan aşı tarihlerini görüntüleyin.")
     };
 }
 <div class="clinic-home">
@@ -30,7 +20,7 @@
                 <div class="hero-underline" aria-hidden="true"></div>
                 <p>Kedi, köpek ve tüm evcil dostlarınız için güvenilir,<br class="hero-break" /> modern ve şefkatli veteriner hizmeti.</p>
                 <div class="hero-actions">
-                    <a class="clinic-btn solid-btn" asp-controller="Account" asp-action="Login"><svg aria-hidden="true"><use href="@(icons + "#calendar")" /></svg>Randevu Al</a>
+                    <a class="clinic-btn solid-btn" asp-controller="@(User.IsInRole("Üye") ? "Uye" : "Account")" asp-action="@(User.IsInRole("Üye") ? "RandevuAl" : "Login")"><svg aria-hidden="true"><use href="@(icons + "#calendar")" /></svg>Randevu Al</a>
                     <a class="clinic-btn outline-btn" asp-controller="Hizmetler" asp-action="Index"  ><svg aria-hidden="true"><use href="@(icons + "#health")" /></svg>Hizmetlerimizi İncele</a>
                 </div>
             </div>
@@ -62,14 +52,16 @@
     <section class="clinic-wrap clinic-services" id="hizmetler">
         <h2 class="section-heading"><span></span><b><svg aria-hidden="true"><use href="@(icons + "#paw")" /></svg>Hizmetlerimiz</b><span></span></h2>
         <div class="service-grid">
-            @foreach (var service in services)
+            @foreach (var service in Model)
             {
-                <article class="service-tile"><svg aria-hidden="true"><use href="@(icons + "#" + service.Icon)" /></svg><h3>@service.Name</h3></article>
+                <article class="service-tile"><svg aria-hidden="true"><use href="@(icons + "#" + ServicePresentation.Get(service.Id).Icon)" /></svg><h3>@service.HizmetAdi</h3></article>
             }
         </div>
     </section>
     <section class="clinic-wrap clinic-vets" id="veterinerler">
         <h2>Veteriner Hekimlerimiz</h2>
-        <p>Veteriner hekimlerimizin bilgileri yakında eklenecektir.</p>
+        @{ var hekimler = (List<Hekim>)ViewBag.Hekimler; }
+        @if (hekimler.Any()) { <p>@string.Join(" · ", hekimler.Select(x=>x.AdSoyad))</p> } else { <p>Şu anda kayıtlı aktif hekim bulunmuyor.</p> }
+        <a asp-controller="Veterinerler" asp-action="Index" class="clinic-btn outline-btn">Veterinerlerimizi İncele</a>
     </section>
 </div>

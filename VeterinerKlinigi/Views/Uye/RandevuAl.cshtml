@@ -1,10 +1,72 @@
+@model RandevuForm
 @{
     ViewData["Title"] = "Randevu Al";
     Layout = "/Views/Uye/_UyeLayout.cshtml";
 }
-<div class="vp-breadcrumb"><a asp-controller="Uye" asp-action="Index">Üye Paneli</a> / Randevu Al</div>
-<header class="uye-heading"><div><span class="vp-eyebrow">HAYVAN SAHİBİ</span><h1>Randevu Al</h1><p>Evcil dostunuz için uygun hizmeti ve veteriner hekimi seçin.</p></div></header>
-<div class="uye-notice" role="note"><strong>Tasarım önizlemesi</strong><span>Bu ekrandaki kayıtlar örnektir. Henüz veritabanından okunmuyor; kayıt, değişiklik ve silme işlemleri sonraki aşamada etkinleştirilecektir.</span></div>
-<section class="uye-panel"><div class="uye-panel-head"><div><h2>Randevu bilgileri</h2><p>Seçenekler örnektir; uygun hekim ve saatler gerçek verilerden gelecektir.</p></div></div>
-<div class="uye-fields"><div class="uye-field"><label for="NewApptPet">Evcil hayvan</label><select id="NewApptPet" name="NewApptPet" required><option>Pamuk</option><option>Karabaş</option></select></div><div class="uye-field"><label for="NewApptService">Hizmet</label><select id="NewApptService" name="NewApptService" required><option>Genel Muayene</option><option>Aşı</option><option>Diş Sağlığı</option></select></div><div class="uye-field"><label for="NewApptDoctor">Veteriner hekim</label><select id="NewApptDoctor" name="NewApptDoctor" required><option>Örnek Veteriner A</option><option>Örnek Veteriner B</option></select></div><div class="uye-field"><label for="NewApptDate">Randevu tarihi</label><input id="NewApptDate" name="NewApptDate" type="date" required /></div><div class="uye-field"><label for="NewApptTime">Saat</label><input id="NewApptTime" name="NewApptTime" type="time" required /></div><div class="uye-field"><label for="NewApptNote">Ek açıklama</label><textarea id="NewApptNote" name="NewApptNote" rows="3" maxlength="500"></textarea></div></div><div class="uye-summary"><h3>Randevu özeti (örnek)</h3><dl class="uye-detail"><div><dt>Hizmet süresi</dt><dd>30 dakika</dd></div><div><dt>Ücret</dt><dd>500 TL</dd></div><div><dt>Durum</dt><dd><span class="uye-tag uye-pending">Bekliyor</span></dd></div><div><dt>Müsaitlik kontrolü</dt><dd>Henüz bağlanmadı</dd></div></dl><p>Hekimin müsaitliği, hizmet süresi ve mevcut randevular sunucuda kontrol edilecektir.</p></div><div class="uye-actions"><a class="uye-btn uye-secondary" asp-controller="Uye" asp-action="Randevularim">Vazgeç</a><button type="button" class="uye-btn uye-primary" disabled>Randevu Talebi Oluştur</button></div>
+<div class="vp-breadcrumb">
+<a asp-action="Index">Panel</a> / Randevu Al</div>
+<header class="cf-heading">
+<div>
+<span class="vp-eyebrow">VETERİNER KLİNİĞİ</span>
+<h1>Randevu Al</h1>
+<p>Hayvan, hizmet, hekim ve uygun tarih/saat seçin. Saatler Türkiye yerel saatidir.</p>
+</div>
+<a class="cf-btn secondary" asp-action="Index">← Genel Bakış</a>
+</header>
+<section class="cf-card">
+<h2>@(Model.Id == 0 ? "Yeni randevu talebi" : "Randevu düzenle")</h2>
+<form asp-action="RandevuKaydet" method="post" data-booking>
+<div asp-validation-summary="ModelOnly" class="text-danger" data-booking-error role="alert">
+</div>
+<input asp-for="Id" type="hidden" />
+<div class="cf-fields">
+<div class="cf-field">
+<label asp-for="HayvanId">Evcil Hayvan</label>
+<select asp-for="HayvanId" asp-items="ViewBag.Hayvanlar">
+<option value="">Seçiniz</option>
+</select>
+<span asp-validation-for="HayvanId">
+</span>
+</div>
+<div class="cf-field">
+<label asp-for="HizmetId">Hizmet</label>
+<select asp-for="HizmetId" asp-items="ViewBag.Hizmetler">
+<option value="">Seçiniz</option>
+</select>
+<span asp-validation-for="HizmetId">
+</span>
+</div>
+<div class="cf-field">
+<label asp-for="Tarih">Tarih</label>
+<input asp-for="Tarih" type="date" required asp-format="{0:yyyy-MM-dd}"/>
+<span asp-validation-for="Tarih">
+</span>
+</div>
+<div class="cf-field">
+<label asp-for="HekimId">Veteriner Hekim</label>
+<select asp-for="HekimId" asp-items="ViewBag.Hekimler">
+<option value="">Seçiniz</option>
+</select>
+<span asp-validation-for="HekimId">
+</span>
+</div>
+<div class="cf-field">
+<label asp-for="Saat">Saat</label>
+<input asp-for="Saat" type="time" required asp-format="{0:HH:mm}"/>
+<span asp-validation-for="Saat">
+</span>
+</div>
+<div class="cf-field cf-full">
+<button type="button" class="cf-btn secondary" data-load-slots>Uygun Saatleri Getir</button>
+<div class="cf-muted" data-slot-message aria-live="polite">Hizmet ve tarih seçiniz.</div>
+<div class="cf-slot-list" data-slots>
+</div>
+</div>
+</div>
+<div class="cf-actions">
+<button type="submit" class="cf-btn">Randevu Talebini Gönder</button>
+<a asp-action="Randevularim" class="cf-btn secondary">Vazgeç</a>
+</div>
+</form>
+<p class="cf-muted mt-3">Randevu önce Bekliyor durumunda kaydedilir. Hizmet süresi ve ücret sistem tarafından belirlenir.</p>
 </section>

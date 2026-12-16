@@ -36,4 +36,10 @@
                     <a class="uye-card-link" asp-controller="Uye" asp-action="Randevularim">Modülü aç <span aria-hidden="true">→</span></a>
                 </article>
         </div>
-        <div class="vp-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><strong>Hesabınız doğrulandı.</strong><p>Bu panel yalnızca yetkili kullanıcılar tarafından görüntülenebilir. Modül ekranları hazırdır. Veri işlemleri sonraki aşamada etkinleştirilecektir.</p></div></div>
+        <div class="vp-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><div><strong>Hesabınız doğrulandı.</strong><p>Bu panel yalnızca yetkili kullanıcılar tarafından görüntülenebilir. Modüller üzerinden kayıtlarınızı yönetebilirsiniz.</p></div></div>
+
+<section class="cf-card">
+    <h2>MCP bağlantısı</h2>
+    <p class="cf-muted">Yapay zekâ istemcisini kendi hesabınıza bağlamak için 30 dakika geçerli bir erişim belirteci alın. Belirteç gizlidir; paylaşmayın veya ekran görüntüsüne eklemeyin.</p>
+    <form asp-action="McpToken" method="post" target="_blank"><button class="cf-btn secondary" type="submit">MCP Erişim Belirteci Oluştur</button></form>
+</section>

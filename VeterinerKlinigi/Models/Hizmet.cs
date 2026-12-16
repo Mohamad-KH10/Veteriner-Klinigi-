@@ -17,7 +17,7 @@ namespace VeterinerKlinigi.Models
         public decimal Ucret { get; set; }
 
         [StringLength(500)]
-        public string Aciklama { get; set; } = "";
+        public string? Aciklama { get; set; } = "";
 
         public bool AktifMi { get; set; } = true;
     }

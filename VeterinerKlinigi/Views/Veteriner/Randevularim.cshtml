@@ -1,23 +1,74 @@
+@model List<Randevu>
 @{
     ViewData["Title"] = "Randevularım";
     Layout = "/Views/Veteriner/_VeterinerLayout.cshtml";
 }
-<div class="vp-breadcrumb"><a asp-controller="Veteriner" asp-action="Index">Veteriner Paneli</a> / Randevularım</div>
-<header class="vet-heading"><div><span class="vp-eyebrow">VETERİNER HEKİM</span><h1>Randevularım</h1><p>Size atanan randevuların tarihini, hizmetini ve durumunu takip edin.</p></div></header>
-<div class="vet-notice" role="note"><strong>Tasarım önizlemesi</strong><span>Bu ekrandaki bilgiler örnektir. Veritabanına bağlı değildir. Veri değiştiren işlemler sonraki aşamada etkinleştirilecektir.</span></div>
-<div class="vet-metrics"><div class="vet-metric"><span>Bekleyen</span><strong>1</strong><small>Örnek</small></div><div class="vet-metric"><span>Onaylanan</span><strong>1</strong><small>Örnek</small></div><div class="vet-metric"><span>Tamamlanan</span><strong>1</strong><small>Örnek</small></div></div><section class="vet-panel"><div class="vet-panel-head"><div><h2>Randevu listesi</h2><p>Yalnızca hekime ait randevular gösterilecektir.</p></div></div><div class="vet-fields"><div class="vet-field"><label for="DateFilter">Tarih</label><input type="date" id="DateFilter" name="DateFilter" value=""  /></div><div class="vet-field"><label for="StatusFilter">Durum</label><select id="StatusFilter" name="StatusFilter"><option>Tümü</option><option>Bekliyor</option><option>Onaylandı</option><option>Reddedildi</option><option>Tamamlandı</option></select></div></div><div class="vet-actions"><button type="button" class="vet-btn vet-secondary" disabled>Filtrele</button></div><div class="vet-table-wrap"><table class="vet-table"><caption>Örnek kayıtlar — gerçek hasta bilgisi değildir</caption><thead><tr><th scope="col">Tarih / saat</th><th scope="col">Hayvan</th><th scope="col">Sahibi</th><th scope="col">Hizmet</th><th scope="col">Süre</th><th scope="col">Durum</th><th scope="col">İşlem</th></tr></thead><tbody><tr><td>16.12.2026 10:00</td><td>Pamuk</td><td>Örnek Üye A</td><td>Genel Muayene</td><td>30 dk</td><td><span class="vet-tag vet-pending">Bekliyor</span></td><td><a class="vet-text-btn" asp-controller="Veteriner" asp-action="RandevuOnaylama">Değerlendir</a></td></tr><tr><td>16.12.2026 11:00</td><td>Mavi</td><td>Örnek Üye B</td><td>Aşı</td><td>20 dk</td><td><span class="vet-tag ">Onaylandı</span></td><td><a class="vet-text-btn" href="#randevu-detay">Detay</a></td></tr><tr><td>10.12.2026 14:00</td><td>Karabaş</td><td>Örnek Üye C</td><td>Genel Muayene</td><td>30 dk</td><td><span class="vet-tag vet-tag-muted">Tamamlandı</span></td><td><a class="vet-text-btn" asp-controller="Veteriner" asp-action="MuayeneNotlari">Muayene Notu</a></td></tr></tbody></table></div></section>
-<details class="vet-panel vet-form-section" id="randevu-detay"><summary>Randevu detayları — örnek</summary><dl class="vet-detail"><div><dt>Hayvan</dt><dd>Mavi</dd></div><div><dt>Tür / ırk</dt><dd>Kedi / Tekir</dd></div><div><dt>Sahibi</dt><dd>Örnek Üye B</dd></div><div><dt>Hizmet</dt><dd>Aşı</dd></div><div><dt>Tarih / saat</dt><dd>16.12.2026 11:00</dd></div><div><dt>Süre / ücret</dt><dd>20 dk / 350 TL</dd></div><div><dt>Durum</dt><dd>Onaylandı</dd></div></dl><div class="vet-actions"><button type="button" class="vet-btn vet-primary" disabled>Muayeneyi Tamamla</button></div><p class="vet-hint">Tamamlama işlemi yalnızca ilgili hekim ve uygun randevu durumu için sunucuda doğrulanacaktır.</p></details>
-<script>
-(function () {
-    function openDetail() {
-        const target = document.getElementById(window.location.hash.slice(1));
-        if (target && target.tagName === 'DETAILS') { target.open = true; }
-    }
-    window.addEventListener('hashchange', openDetail);
-    document.addEventListener('click', function (event) {
-        const link = event.target.closest('a[href^="#"]');
-        if (link) { const target = document.getElementById(link.hash.slice(1)); if (target && target.tagName === 'DETAILS') target.open = true; }
-    });
-    openDetail();
-})();
-</script>
+<div class="vp-breadcrumb">
+<a asp-action="Index">Panel</a> / Randevularım</div>
+<header class="cf-heading">
+<div>
+<span class="vp-eyebrow">VETERİNER KLİNİĞİ</span>
+<h1>Randevularım</h1>
+<p>Size atanan randevuların detayları ve durumları.</p>
+</div>
+<a class="cf-btn secondary" asp-action="Index">← Genel Bakış</a>
+</header>
+<section class="cf-card">
+<h2>Randevular</h2>@if (!Model.Any()) { <p class="cf-empty">Henüz kayıt bulunmuyor.</p> }
+else {
+<div class="cf-table-wrap">
+<table class="cf-table">
+<thead>
+<tr>
+<th scope="col">Hayvan</th>
+<th scope="col">Hizmet</th>
+<th scope="col">Hekim</th>
+<th scope="col">Tarih / Saat</th>
+<th scope="col">Süre / Ücret</th>
+<th scope="col">Durum</th>
+<th scope="col">İşlemler</th>
+</tr>
+</thead>
+<tbody>
+@foreach (var item in Model) { <tr>
+<td>@item.Hayvan.Name</td>
+<td>@item.Hizmet.HizmetAdi</td>
+<td>@item.Hekim.AdSoyad</td>
+<td>@item.Baslangic.ToString("dd.MM.yyyy HH:mm") – @item.Bitis.ToString("HH:mm")</td>
+<td>@item.Sure dk<br/>@item.Ucret.ToString("N2") ₺</td>
+<td>
+<span class="cf-status @item.Durum">@ClinicService.DurumAdi(item.Durum)</span>
+</td>
+<td>
+<div class="cf-row-actions">@if (item.Durum == RandevuDurumu.Bekliyor) { <form asp-action="RandevuDurum" method="post">
+<input type="hidden" name="id" value="@item.Id"/>
+<input type="hidden" name="durum" value="Onaylandi"/>
+<button class="cf-btn small" type="submit">Onayla</button>
+</form>
+<form asp-action="RandevuDurum" method="post">
+<input type="hidden" name="id" value="@item.Id"/>
+<input type="hidden" name="durum" value="Reddedildi"/>
+<button class="cf-btn small danger" type="submit">Reddet</button>
+</form> } else if (item.Durum == RandevuDurumu.Onaylandi) { <form asp-action="RandevuDurum" method="post">
+<input type="hidden" name="id" value="@item.Id"/>
+<input type="hidden" name="durum" value="Tamamlandi"/>
+@if (item.Bitis <= ClinicService.Now)
+{
+    <button class="cf-btn small" type="submit">Tamamla</button>
+}
+else
+{
+    <button class="cf-btn small" type="submit" disabled aria-describedby="complete-info-@item.Id">Tamamla</button>
+    <small class="cf-complete-info" id="complete-info-@item.Id">@item.Bitis.ToString("dd.MM.yyyy HH:mm") sonrası tamamlanabilir.</small>
+}
+</form>
+<form asp-action="RandevuDurum" method="post">
+<input type="hidden" name="id" value="@item.Id"/>
+<input type="hidden" name="durum" value="IptalEdildi"/>
+<button class="cf-btn small danger" type="submit">İptal Et</button>
+</form> }</div>
+</td>
+</tr> }
+</tbody>
+</table>
+</div> }</section>

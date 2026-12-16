@@ -1,13 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-
-namespace VeterinerKlinigi.Controllers
+using Microsoft.EntityFrameworkCore;
+using VeterinerKlinigi.Data;
+namespace VeterinerKlinigi.Controllers;
+public class HizmetlerController(AppDbContext db) : Controller
 {
-    public class HizmetlerController : Controller
-    {
-        [HttpGet]
-        public IActionResult Index()
-        {
-            return View();
-        }
-    }
+    [HttpGet] public async Task<IActionResult> Index()=>View(await db.Hizmetler.AsNoTracking().Where(x=>x.AktifMi).OrderBy(x=>x.Id).ToListAsync());
 }

@@ -1,28 +1,117 @@
+@model HekimForm
 @{
     ViewData["Title"] = "Veteriner Yönetimi";
     Layout = "/Views/Admin/_AdminLayout.cshtml";
-    var mode = ViewData["Islem"] as string ?? "liste";
 }
-<div class="vp-breadcrumb"><a asp-controller="Admin" asp-action="Index">Panel</a> / Veteriner Yönetimi</div>
-<header class="adm-heading"><div><span class="vp-eyebrow">YÖNETİM PANELİ</span><h1>Veteriner Yönetimi</h1><p>Hekimlerin uzmanlık alanlarını, hizmetlerini ve müsaitliklerini yönetin.</p></div><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Index">← Genel Bakış</a></header>
-<div class="adm-notice"><strong>Tasarım önizlemesi</strong><span>Bu ekran henüz veritabanına bağlı değildir. Örnek bilgiler gerçek kayıt değildir; kaydetme ve silme işlemleri devre dışıdır.</span></div>
-@if (mode == "liste")
-{
-<section class="adm-panel "><div class="adm-panel-head"><div><h2>Veteriner Yönetimi Listesi</h2><p>Tablo düzeni ve işlem bağlantıları.</p></div></div><div class="adm-toolbar"><span class="adm-example">Örnek kayıtlar · tasarım amaçlı</span><a class="adm-btn adm-primary" asp-controller="Admin" asp-action="Veterinerler" asp-route-islem="ekle">+ Yeni Ekle</a></div><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th scope="col">Veteriner</th><th scope="col">Uzmanlık</th><th scope="col">Hizmetler</th><th scope="col">Durum</th><th scope="col">İşlemler</th></tr></thead><tbody><tr><td>Örnek Hekim</td><td>Küçük hayvan</td><td>Genel Muayene, Aşılama</td><td><span class="adm-tag">Aktif</span></td><td><div class="adm-row-actions"><a class="adm-text-btn" asp-controller="Admin" asp-action="Veterinerler" asp-route-islem="detay">Detay</a><a class="adm-text-btn" asp-controller="Admin" asp-action="Veterinerler" asp-route-islem="duzenle">Düzenle</a><a class="adm-text-btn adm-danger-text" asp-controller="Admin" asp-action="Veterinerler" asp-route-islem="sil">Sil</a></div></td></tr></tbody></table></div></section>
-}
-else if (mode == "ekle")
-{
-<section class="adm-panel "><div class="adm-panel-head"><div><h2>Veteriner Ekle</h2><p>Yeni kayıt formu (önizleme).</p></div></div><div class="adm-fields"><div class="adm-field"><label for="AdSoyad">Ad Soyad</label><input id="AdSoyad" name="AdSoyad" type="text" placeholder="" value=""  /></div><div class="adm-field"><label for="Eposta">E-posta</label><input id="Eposta" name="Eposta" type="email" placeholder="" value=""  /></div><div class="adm-field"><label for="Telefon">Telefon</label><input id="Telefon" name="Telefon" type="tel" placeholder="" value=""  /></div><div class="adm-field"><label for="Uzmanlik">Uzmanlık Alanı</label><input id="Uzmanlik" name="Uzmanlik" type="text" placeholder="Örn. Cerrahi, dermatoloji" value=""  /></div><div class="adm-field"><label for="Durum">Durum</label><select id="Durum" name="Durum" ><option value="aktif">Aktif</option><option value="pasif">Pasif</option></select></div></div><div class="adm-subheading">Verebildiği Hizmetler</div><div class="adm-checks"><label class="adm-check"><input type="checkbox" name="Hizmetler" value="1" /> Genel Muayene</label><label class="adm-check"><input type="checkbox" name="Hizmetler" value="2" /> Aşılama</label><label class="adm-check"><input type="checkbox" name="Hizmetler" value="3" /> Cerrahi</label><label class="adm-check"><input type="checkbox" name="Hizmetler" value="4" /> Diş Sağlığı</label><label class="adm-check"><input type="checkbox" name="Hizmetler" value="5" /> Bakım</label></div><div class="adm-subheading">Müsaitlik Saatleri</div><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th scope="col">Gün</th><th scope="col">Çalışıyor</th><th scope="col">Başlangıç</th><th scope="col">Bitiş</th></tr></thead><tbody><tr><td>Pazartesi</td><td><label class="adm-check"><input type="checkbox" name="Gun0Acik" checked /> Açık</label></td><td><input aria-label="Pazartesi açılış saati" type="time" name="Gun0Baslangic" value="09:00" /></td><td><input aria-label="Pazartesi kapanış saati" type="time" name="Gun0Bitis" value="18:00" /></td></tr><tr><td>Salı</td><td><label class="adm-check"><input type="checkbox" name="Gun1Acik" checked /> Açık</label></td><td><input aria-label="Salı açılış saati" type="time" name="Gun1Baslangic" value="09:00" /></td><td><input aria-label="Salı kapanış saati" type="time" name="Gun1Bitis" value="18:00" /></td></tr><tr><td>Çarşamba</td><td><label class="adm-check"><input type="checkbox" name="Gun2Acik" checked /> Açık</label></td><td><input aria-label="Çarşamba açılış saati" type="time" name="Gun2Baslangic" value="09:00" /></td><td><input aria-label="Çarşamba kapanış saati" type="time" name="Gun2Bitis" value="18:00" /></td></tr><tr><td>Perşembe</td><td><label class="adm-check"><input type="checkbox" name="Gun3Acik" checked /> Açık</label></td><td><input aria-label="Perşembe açılış saati" type="time" name="Gun3Baslangic" value="09:00" /></td><td><input aria-label="Perşembe kapanış saati" type="time" name="Gun3Bitis" value="18:00" /></td></tr><tr><td>Cuma</td><td><label class="adm-check"><input type="checkbox" name="Gun4Acik" checked /> Açık</label></td><td><input aria-label="Cuma açılış saati" type="time" name="Gun4Baslangic" value="09:00" /></td><td><input aria-label="Cuma kapanış saati" type="time" name="Gun4Bitis" value="18:00" /></td></tr><tr><td>Cumartesi</td><td><label class="adm-check"><input type="checkbox" name="Gun5Acik" checked /> Açık</label></td><td><input aria-label="Cumartesi açılış saati" type="time" name="Gun5Baslangic" value="09:00" /></td><td><input aria-label="Cumartesi kapanış saati" type="time" name="Gun5Bitis" value="18:00" /></td></tr><tr><td>Pazar</td><td><label class="adm-check"><input type="checkbox" name="Gun6Acik"  /> Açık</label></td><td><input aria-label="Pazar açılış saati" type="time" name="Gun6Baslangic" value="09:00" /></td><td><input aria-label="Pazar kapanış saati" type="time" name="Gun6Bitis" value="18:00" /></td></tr></tbody></table></div><div class="adm-actions"><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Veterinerler">İptal</a><button type="button" class="adm-btn adm-primary" disabled>Kaydet</button></div></section>
-}
-else if (mode == "duzenle")
-{
-<section class="adm-panel "><div class="adm-panel-head"><div><h2>Veteriner Düzenle</h2><p>Örnek kayıt düzenleme formu.</p></div></div><div class="adm-fields"><div class="adm-field"><label for="AdSoyad">Ad Soyad</label><input id="AdSoyad" name="AdSoyad" type="text" placeholder="" value="Örnek Hekim"  /></div><div class="adm-field"><label for="Eposta">E-posta</label><input id="Eposta" name="Eposta" type="email" placeholder="" value="hekim@example.test"  /></div><div class="adm-field"><label for="Telefon">Telefon</label><input id="Telefon" name="Telefon" type="tel" placeholder="" value=""  /></div><div class="adm-field"><label for="Uzmanlik">Uzmanlık Alanı</label><input id="Uzmanlik" name="Uzmanlik" type="text" placeholder="Örn. Cerrahi, dermatoloji" value="Küçük hayvan"  /></div><div class="adm-field"><label for="Durum">Durum</label><select id="Durum" name="Durum" ><option value="aktif">Aktif</option><option value="pasif">Pasif</option></select></div></div><div class="adm-subheading">Verebildiği Hizmetler</div><div class="adm-checks"><label class="adm-check"><input type="checkbox" name="Hizmetler" value="1" /> Genel Muayene</label><label class="adm-check"><input type="checkbox" name="Hizmetler" value="2" /> Aşılama</label><label class="adm-check"><input type="checkbox" name="Hizmetler" value="3" /> Cerrahi</label><label class="adm-check"><input type="checkbox" name="Hizmetler" value="4" /> Diş Sağlığı</label><label class="adm-check"><input type="checkbox" name="Hizmetler" value="5" /> Bakım</label></div><div class="adm-subheading">Müsaitlik Saatleri</div><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th scope="col">Gün</th><th scope="col">Çalışıyor</th><th scope="col">Başlangıç</th><th scope="col">Bitiş</th></tr></thead><tbody><tr><td>Pazartesi</td><td><label class="adm-check"><input type="checkbox" name="Gun0Acik" checked /> Açık</label></td><td><input aria-label="Pazartesi açılış saati" type="time" name="Gun0Baslangic" value="09:00" /></td><td><input aria-label="Pazartesi kapanış saati" type="time" name="Gun0Bitis" value="18:00" /></td></tr><tr><td>Salı</td><td><label class="adm-check"><input type="checkbox" name="Gun1Acik" checked /> Açık</label></td><td><input aria-label="Salı açılış saati" type="time" name="Gun1Baslangic" value="09:00" /></td><td><input aria-label="Salı kapanış saati" type="time" name="Gun1Bitis" value="18:00" /></td></tr><tr><td>Çarşamba</td><td><label class="adm-check"><input type="checkbox" name="Gun2Acik" checked /> Açık</label></td><td><input aria-label="Çarşamba açılış saati" type="time" name="Gun2Baslangic" value="09:00" /></td><td><input aria-label="Çarşamba kapanış saati" type="time" name="Gun2Bitis" value="18:00" /></td></tr><tr><td>Perşembe</td><td><label class="adm-check"><input type="checkbox" name="Gun3Acik" checked /> Açık</label></td><td><input aria-label="Perşembe açılış saati" type="time" name="Gun3Baslangic" value="09:00" /></td><td><input aria-label="Perşembe kapanış saati" type="time" name="Gun3Bitis" value="18:00" /></td></tr><tr><td>Cuma</td><td><label class="adm-check"><input type="checkbox" name="Gun4Acik" checked /> Açık</label></td><td><input aria-label="Cuma açılış saati" type="time" name="Gun4Baslangic" value="09:00" /></td><td><input aria-label="Cuma kapanış saati" type="time" name="Gun4Bitis" value="18:00" /></td></tr><tr><td>Cumartesi</td><td><label class="adm-check"><input type="checkbox" name="Gun5Acik" checked /> Açık</label></td><td><input aria-label="Cumartesi açılış saati" type="time" name="Gun5Baslangic" value="09:00" /></td><td><input aria-label="Cumartesi kapanış saati" type="time" name="Gun5Bitis" value="18:00" /></td></tr><tr><td>Pazar</td><td><label class="adm-check"><input type="checkbox" name="Gun6Acik"  /> Açık</label></td><td><input aria-label="Pazar açılış saati" type="time" name="Gun6Baslangic" value="09:00" /></td><td><input aria-label="Pazar kapanış saati" type="time" name="Gun6Bitis" value="18:00" /></td></tr></tbody></table></div><div class="adm-actions"><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Veterinerler">İptal</a><button type="button" class="adm-btn adm-primary" disabled>Değişiklikleri Kaydet</button></div></section>
-}
-else if (mode == "sil")
-{
-<section class="adm-panel "><div class="adm-panel-head"><div><h2>Veteriner Sil</h2><p>Silme işlemi onayı.</p></div></div><div class="adm-delete"><strong>Bu örnek kaydı silmek istediğinizden emin misiniz?</strong><p>Gerçek silme işlemi henüz etkin değildir.</p></div><div class="adm-actions"><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Veterinerler">Vazgeç</a><button type="button" class="adm-btn adm-danger" disabled>Sil</button></div></section>
-}
-else
-{
-<section class="adm-panel "><div class="adm-panel-head"><div><h2>Veteriner Detayı</h2><p>Örnek kayıt bilgileri.</p></div></div><dl class="adm-detail"><div><dt>Ad Soyad</dt><dd>Örnek Hekim</dd></div><div><dt>E-posta</dt><dd>hekim@example.test</dd></div><div><dt>Uzmanlık</dt><dd>Küçük hayvan</dd></div><div><dt>Hizmetler</dt><dd>Genel Muayene, Aşılama</dd></div></dl><div class="adm-actions"><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Veterinerler">Listeye Dön</a></div></section>
-}
+<div class="vp-breadcrumb">
+<a asp-action="Index">Panel</a> / Veteriner Yönetimi</div>
+<header class="cf-heading">
+<div>
+<span class="vp-eyebrow">VETERİNER KLİNİĞİ</span>
+<h1>Veteriner Yönetimi</h1>
+<p>Hekim profilleri, uzmanlıkları, hizmetleri ve müsaitlik saatleri.</p>
+</div>
+<a class="cf-btn secondary" asp-action="Index">← Genel Bakış</a>
+</header>
+@{ var items = (List<Hekim>)ViewBag.Items; var hizmetler = (List<Hizmet>)ViewBag.Hizmetler; var saatler = (List<HekimSaat>)ViewBag.Saatler; }<section class="cf-card">
+<h2>Veteriner hekim listesi</h2>@if (!items.Any()) { <p class="cf-empty">Henüz kayıt bulunmuyor.</p> }
+else {
+<div class="cf-table-wrap">
+<table class="cf-table">
+<thead>
+<tr>
+<th scope="col">Ad Soyad</th>
+<th scope="col">Uzmanlık</th>
+<th scope="col">Hesap</th>
+<th scope="col">Hizmetler</th>
+<th scope="col">Durum</th>
+<th scope="col">İşlemler</th>
+</tr>
+</thead>
+<tbody>
+@foreach (var item in items) { <tr>
+<td>@item.AdSoyad</td>
+<td>@item.Uzmanlik</td>
+<td>@item.User.Email</td>
+<td>@string.Join(", ", item.Hizmetler.Select(x => x.HizmetAdi))</td>
+<td>@(item.AktifMi ? "Aktif" : "Pasif")</td>
+<td>
+<div class="cf-row-actions">
+<a class="cf-btn secondary small" asp-action="Veterinerler" asp-route-id="@item.Id" asp-fragment="edit-form">Düzenle</a>
+<form asp-action="VeterinerSil" method="post" data-confirm="Bu kaydı silmek istediğinizden emin misiniz?">
+<input type="hidden" name="id" value="@item.Id"/>
+<button class="cf-btn danger small" type="submit">Sil</button>
+</form>
+</div>
+</td>
+</tr> }
+</tbody>
+</table>
+</div> }</section>
+<section class="cf-card">
+<h2>@(Model.Id == 0 ? "Veteriner ekle" : "Veteriner düzenle")</h2>
+<form id="edit-form" asp-action="VeterinerKaydet" method="post" >
+<div asp-validation-summary="All" class="text-danger">
+</div>
+<input asp-for="Id" type="hidden" />
+<div class="cf-fields">
+<div class="cf-field">
+<label asp-for="AdSoyad">Ad Soyad</label>
+<input asp-for="AdSoyad" />
+<span asp-validation-for="AdSoyad">
+</span>
+</div>
+<div class="cf-field">
+<label asp-for="Uzmanlik">Uzmanlık</label>
+<input asp-for="Uzmanlik" />
+<span asp-validation-for="Uzmanlik">
+</span>
+</div>
+<label class="cf-check">
+<input asp-for="AktifMi" /> Aktif hekim</label>
+<div class="cf-field cf-full">
+<label>Verebildiği hizmetler</label>
+<div class="cf-check">@foreach (var h in hizmetler) { <label class="cf-check">
+<input type="checkbox" name="HizmetIds" value="@h.Id" checked="@Model.HizmetIds.Contains(h.Id)"/> @h.HizmetAdi</label> }</div>
+</div>
+@if (Model.Id == 0) { <div class="cf-full cf-muted">Mevcut veteriner hesabını seçin veya yeni bir hesap oluşturun.</div>
+<div class="cf-field">
+<label asp-for="UserId">Mevcut veteriner hesabı</label>
+<select asp-for="UserId" asp-items="ViewBag.Hesaplar">
+<option value="">Seçiniz</option>
+</select>
+<span asp-validation-for="UserId">
+</span>
+</div>
+<div class="cf-field">
+<label asp-for="Email">Yeni hesap e-postası</label>
+<input asp-for="Email" type="email" />
+<span asp-validation-for="Email">
+</span>
+</div>
+<div class="cf-field">
+<label asp-for="Password">Yeni hesap şifresi</label>
+<input asp-for="Password" type="password" autocomplete="new-password"/>
+<span asp-validation-for="Password">
+</span>
+</div> }</div>
+<div class="cf-actions">
+<button type="submit" class="cf-btn">Kaydet</button>
+<a asp-action="Veterinerler" class="cf-btn secondary">Vazgeç</a>
+</div>
+</form>
+</section>
+@if(Model.Id > 0) { <section class="cf-card">
+<h2>Haftalık müsaitlik saatleri</h2>@foreach (var saat in saatler) {
+<form asp-action="SaatKaydet" method="post" class="cf-schedule">
+<input type="hidden" name="HekimId" value="@Model.Id"/>
+<input type="hidden" name="Gun" value="@saat.Gun"/>
+<strong>@ClinicService.GunAdi(saat.Gun)</strong>
+<input class="cf-input" type="time" name="Baslangic" aria-label="Başlangıç" value="@saat.Baslangic.ToString("HH:mm")" required/>
+<input class="cf-input" type="time" name="Bitis" aria-label="Bitiş" value="@saat.Bitis.ToString("HH:mm")" required/>
+<label class="cf-check">
+<input type="checkbox" name="AcikMi" value="true" checked="@saat.AcikMi"/> Açık</label>
+<input type="hidden" name="AcikMi" value="false"/>
+<button class="cf-btn small" type="submit">Kaydet</button>
+</form>
+}</section> }

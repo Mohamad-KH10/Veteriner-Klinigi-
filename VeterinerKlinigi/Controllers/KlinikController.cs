@@ -1,14 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-
-namespace VeterinerKlinigi.Controllers
+using Microsoft.AspNetCore.Mvc;
+namespace VeterinerKlinigi.Controllers;
+public class KlinikController : Controller
 {
-    public class KlinikController : Controller
-    {
-
-        public IActionResult Index()
-        {
-            return View();
-        }
-
-    }
+    [HttpGet] public IActionResult Index()=>RedirectToAction("Index","Iletisim");
 }

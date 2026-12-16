@@ -5,6 +5,14 @@
 <div class="vp-shell adm-shell">
     <partial name="_AdminSidebar" />
     <div class="vp-content adm-content">
+        <partial name="_ClinicFeedback" />
         @RenderBody()
     </div>
 </div>
+
+<link rel="stylesheet" href="~/css/clinic-functional.css" asp-append-version="true" />
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/clinic-functional.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+}

@@ -1,25 +1,55 @@
+@model List<Hayvan>
 @{
     ViewData["Title"] = "Hayvanlarım";
     Layout = "/Views/Uye/_UyeLayout.cshtml";
 }
-<div class="vp-breadcrumb"><a asp-controller="Uye" asp-action="Index">Üye Paneli</a> / Hayvanlarım</div>
-<header class="uye-heading"><div><span class="vp-eyebrow">HAYVAN SAHİBİ</span><h1>Hayvanlarım</h1><p>Evcil dostlarınızın bilgilerini ve sağlık geçmişini takip edin.</p></div></header>
-<div class="uye-notice" role="note"><strong>Tasarım önizlemesi</strong><span>Bu ekrandaki kayıtlar örnektir. Henüz veritabanından okunmuyor; kayıt, değişiklik ve silme işlemleri sonraki aşamada etkinleştirilecektir.</span></div>
-<section class="uye-panel"><div class="uye-panel-head"><div><h2>Hayvan listesi</h2><p>Bu bölüm yalnızca kendi hayvanlarınızı gösterecektir.</p></div></div>
-<div class="uye-toolbar"><span class="uye-example">2 örnek hayvan</span><a class="uye-btn uye-primary" asp-controller="Uye" asp-action="HayvanEkle">+ Hayvan Ekle</a></div><div class="uye-table-wrap"><table class="uye-table"><caption>Örnek kayıtlar — gerçek veriler değildir.</caption><thead><tr><th scope="col">Adı</th><th scope="col">Tür / Irk</th><th scope="col">Doğum tarihi</th><th scope="col">Kilo</th><th scope="col">İşlemler</th></tr></thead><tbody><tr><td>Pamuk</td><td>Kedi / Tekir</td><td>10.05.2022</td><td>4,2 kg</td><td><a class="uye-text-btn" href="#hayvan-detay">Detay</a> · <a class="uye-text-btn" href="#hayvan-duzenle">Düzenle</a> · <a class="uye-text-btn uye-danger-text" href="#hayvan-sil">Sil</a></td></tr><tr><td>Karabaş</td><td>Köpek / Golden Retriever</td><td>08.06.2021</td><td>28 kg</td><td><span class="uye-example">Örnek satır</span></td></tr></tbody></table></div>
-</section><details class="uye-panel uye-form-section" id="hayvan-detay"><summary>Hayvan bilgileri ve sağlık geçmişi — örnek</summary><dl class="uye-detail"><div><dt>Adı</dt><dd>Pamuk</dd></div><div><dt>Tür / Irk</dt><dd>Kedi / Tekir</dd></div><div><dt>Doğum tarihi</dt><dd>10.05.2022</dd></div><div><dt>Kilo</dt><dd>4,2 kg</dd></div></dl><div class="uye-actions"><a class="uye-btn uye-secondary" asp-controller="Uye" asp-action="AsiKayitlari">Aşı Kayıtları</a><a class="uye-btn uye-secondary" asp-controller="Uye" asp-action="Randevularim">Muayene geçmişi</a></div></details><details class="uye-panel uye-form-section" id="hayvan-duzenle"><summary>Hayvan düzenleme formu — örnek</summary><div class="uye-fields"><div class="uye-field"><label for="EditName">Hayvanın adı</label><input id="EditName" name="EditName" type="text" maxlength="80" required value="Pamuk" /></div><div class="uye-field"><label for="EditSpecies">Tür</label><select id="EditSpecies" name="EditSpecies" required><option>Kedi</option><option>Köpek</option><option>Kuş</option><option>Diğer</option></select></div><div class="uye-field"><label for="EditBreed">Irk</label><input id="EditBreed" name="EditBreed" type="text" maxlength="80" required value="Tekir" /></div><div class="uye-field"><label for="EditBirthDate">Doğum tarihi</label><input id="EditBirthDate" name="EditBirthDate" type="date" required value="2022-05-10" /></div><div class="uye-field"><label for="EditWeight">Kilo (kg)</label><input id="EditWeight" name="EditWeight" type="number" min="0.1" step="0.1" required value="4.2" /></div></div><div class="uye-actions"><button type="button" class="uye-btn uye-primary" disabled>Değişiklikleri Kaydet</button></div></details><details class="uye-panel uye-form-section" id="hayvan-sil"><summary>Hayvan silme onayı — örnek</summary><div class="uye-delete"><strong>Pamuk kaydını silmek istiyor musunuz?</strong><p>İlgili aşı ve randevu kayıtları kontrol edilecektir.</p></div><div class="uye-actions"><button type="button" class="uye-btn uye-danger" disabled>Sil</button></div></details>
-
-<script>
-(function () {
-    function openDetail() {
-        const target = document.getElementById(window.location.hash.slice(1));
-        if (target && target.tagName === 'DETAILS') { target.open = true; target.scrollIntoView({block: 'start'}); }
-    }
-    window.addEventListener('hashchange', openDetail);
-    document.addEventListener('click', function (event) {
-        const link = event.target.closest('a[href^="#"]');
-        if (link) { const target = document.getElementById(link.hash.slice(1)); if (target && target.tagName === 'DETAILS') target.open = true; }
-    });
-    openDetail();
-})();
-</script>
+<div class="vp-breadcrumb">
+<a asp-action="Index">Panel</a> / Hayvanlarım</div>
+<header class="cf-heading">
+<div>
+<span class="vp-eyebrow">VETERİNER KLİNİĞİ</span>
+<h1>Hayvanlarım</h1>
+<p>Yalnızca hesabınıza bağlı hayvanları görüntüleyin.</p>
+</div>
+<a class="cf-btn secondary" asp-action="Index">← Genel Bakış</a>
+</header>
+<section class="cf-card">
+<h2>Kayıtlı evcil hayvanlar</h2>
+<div class="cf-actions mb-3">
+<a asp-action="HayvanEkle" class="cf-btn">+ Hayvan Ekle</a>
+</div>@if (!Model.Any()) { <p class="cf-empty">Henüz kayıt bulunmuyor.</p> }
+else {
+<div class="cf-table-wrap">
+<table class="cf-table">
+<thead>
+<tr>
+<th scope="col">No</th>
+<th scope="col">Ad</th>
+<th scope="col">Tür</th>
+<th scope="col">Irk</th>
+<th scope="col">Doğum tarihi</th>
+<th scope="col">Kilo</th>
+<th scope="col">İşlemler</th>
+</tr>
+</thead>
+<tbody>
+@foreach (var item in Model) { <tr>
+<td>@item.Id</td>
+<td>@item.Name</td>
+<td>@item.Species</td>
+<td>@item.Breed</td>
+<td>@item.BirthDate.ToString("dd.MM.yyyy")</td>
+<td>@item.Weight kg</td>
+<td>
+<div class="cf-row-actions">
+<a class="cf-btn secondary small" asp-action="HayvanEkle" asp-route-id="@item.Id">Düzenle</a>
+<form asp-action="HayvanSil" method="post" data-confirm="Bu kaydı silmek istediğinizden emin misiniz?">
+<input type="hidden" name="id" value="@item.Id"/>
+<button class="cf-btn danger small" type="submit">Sil</button>
+</form>
+</div>
+</td>
+</tr> }
+</tbody>
+</table>
+</div> }</section>

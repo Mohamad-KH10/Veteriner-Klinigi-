@@ -1,0 +1,42 @@
+@model List<Hekim>
+@{
+    ViewData["Title"] = "Veterinerler";
+    var icons = Url.Content("~/images/clinic/icons.svg");
+
+}
+<div class="public-page">
+    <section class="public-hero">
+        <div class="clinic-wrap public-hero-grid">
+            <div>
+                <div class="public-crumb"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a> / Veterinerler</div>
+                <div class="public-kicker"><svg aria-hidden="true"><use href="@(icons + "#users")" /></svg> HEKİMLERİMİZ</div>
+                <h1>Veteriner Hekimlerimiz</h1>
+                <p>Evcil dostlarınızın sağlığı için farklı uzmanlık alanlarını bir araya getiren bir veterinerlik ekibi.</p>
+                <a href="#hekimler" class="clinic-btn solid-btn">Ekibimizi İnceleyin <svg aria-hidden="true"><use href="@(icons + "#arrow-right")" /></svg></a>
+            </div>
+            <img class="public-hero-photo" src="~/images/clinic/services/genel-muayene.webp" alt="Köpeği muayene eden veteriner hekim" />
+        </div>
+    </section>
+    <section class="clinic-wrap public-content" id="hekimler">
+        <div class="public-heading"><h2>Uzmanlık Alanlarımız</h2><p>Veteriner hekimlerimizin görev alanları ve hizmetleri.</p></div>
+        <div class="public-demo"><svg aria-hidden="true"><use href="@(icons + "#info")" /></svg><span>Hekim bilgileri klinik kayıtlarından alınır. Görseller temsilidir.</span></div>
+        @if (!Model.Any()) { <p>Şu anda kayıtlı aktif hekim bulunmuyor.</p> }
+        <div class="public-grid three">
+            @foreach (var doctor in Model)
+            {
+                var photo = Url.Content("~/images/clinic/services/genel-muayene.webp");
+                <article class="public-card doctor-card">
+                    <img src="@photo" alt="@doctor.Uzmanlik alanını gösteren temsili görsel" loading="lazy" />
+                    <div class="public-card-body">
+                        <span class="public-tag">@doctor.Uzmanlik</span>
+                        <h3>@doctor.AdSoyad</h3>
+                        
+                        <div class="public-detail"><svg aria-hidden="true"><use href="@(icons + "#stethoscope")" /></svg>@string.Join(" · ", doctor.Hizmetler.Where(x=>x.AktifMi).Select(x=>x.HizmetAdi))</div>
+                        <a asp-controller="Hizmetler" asp-action="Index" class="clinic-btn outline-btn">Hizmetleri İncele <svg aria-hidden="true"><use href="@(icons + "#arrow-right")" /></svg></a>
+                    </div>
+                </article>
+            }
+        </div>
+        <div class="public-banner"><div><h2>Randevu almak ister misiniz?</h2><p>Hesabınızdan uygun hekimi seçerek randevu alabilirsiniz.</p></div><a class="clinic-btn solid-btn" asp-controller="Account" asp-action="Login">Giriş Yap <svg aria-hidden="true"><use href="@(icons + "#login")" /></svg></a></div>
+    </section>
+</div>

@@ -1,9 +1,67 @@
+@model List<RaporDto>
 @{
     ViewData["Title"] = "Raporlar";
     Layout = "/Views/Admin/_AdminLayout.cshtml";
-    var mode = ViewData["Islem"] as string ?? "liste";
 }
-<div class="vp-breadcrumb"><a asp-controller="Admin" asp-action="Index">Panel</a> / Raporlar</div>
-<header class="adm-heading"><div><span class="vp-eyebrow">YÖNETİM PANELİ</span><h1>Raporlar</h1><p>Randevu ve hizmet istatistiklerinin rapor ekranı.</p></div><a class="adm-btn adm-secondary" asp-controller="Admin" asp-action="Index">← Genel Bakış</a></header>
-<div class="adm-notice"><strong>Tasarım önizlemesi</strong><span>Bu ekran henüz veritabanına bağlı değildir. Örnek bilgiler gerçek kayıt değildir; kaydetme ve silme işlemleri devre dışıdır.</span></div>
-<section class="adm-panel "><div class="adm-panel-head"><div><h2>Rapor Filtresi</h2><p>Tarih aralığı ve hizmet seçimi.</p></div></div><div class="adm-fields"><div class="adm-field"><label for="Baslangic">Başlangıç Tarihi</label><input id="Baslangic" name="Baslangic" type="date" placeholder="" value=""  /></div><div class="adm-field"><label for="Bitis">Bitiş Tarihi</label><input id="Bitis" name="Bitis" type="date" placeholder="" value=""  /></div><div class="adm-field"><label for="Hizmet">Hizmet</label><select id="Hizmet" name="Hizmet" ><option value="">Tüm Hizmetler</option><option value="1">Genel Muayene</option></select></div><div class="adm-field"><label for="Durum">Randevu Durumu</label><select id="Durum" name="Durum" ><option value="">Tümü</option><option value="tamamlandi">Tamamlandı</option><option value="onaylandi">Onaylandı</option></select></div></div><div class="adm-actions"><button type="button" class="adm-btn adm-primary" disabled>Rapor Oluştur</button></div></section><div class="adm-metrics"><section class="adm-metric"><span>Toplam Randevu</span><strong>—</strong><small>Veri bağlantısı bekleniyor</small></section><section class="adm-metric"><span>Tamamlanan Randevu</span><strong>—</strong><small>Veri bağlantısı bekleniyor</small></section><section class="adm-metric"><span>Bekleyen Randevu</span><strong>—</strong><small>Veri bağlantısı bekleniyor</small></section><section class="adm-metric"><span>Toplam Ciro</span><strong>—</strong><small>Veri bağlantısı bekleniyor</small></section></div><section class="adm-panel "><div class="adm-panel-head"><div><h2>Hizmet Bazlı Rapor</h2><p>Hizmete göre randevu sayısı ve ciro.</p></div></div><div class="adm-table-wrap"><table class="adm-table"><thead><tr><th scope="col">Hizmet</th><th scope="col">Randevu Sayısı</th><th scope="col">Tamamlanan</th><th scope="col">Ciro</th></tr></thead><tbody><tr><td>Veri bağlantısı bekleniyor</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div></section>
+<div class="vp-breadcrumb">
+<a asp-action="Index">Panel</a> / Raporlar</div>
+<header class="cf-heading">
+<div>
+<span class="vp-eyebrow">VETERİNER KLİNİĞİ</span>
+<h1>Raporlar</h1>
+<p>Hizmet bazlı randevu sayısı ve tamamlanan işlemlerin toplam ücreti.</p>
+</div>
+<a class="cf-btn secondary" asp-action="Index">← Genel Bakış</a>
+</header>
+<section class="cf-card">
+<h2>Filtreler</h2>
+<form asp-action="Raporlar" method="get">
+<div class="cf-fields">
+<div class="cf-field">
+<label for="baslangic">Başlangıç</label>
+<input type="date" id="baslangic" name="baslangic" value="@(Context.Request.Query["baslangic"])"/>
+</div>
+<div class="cf-field">
+<label for="bitis">Bitiş</label>
+<input type="date" id="bitis" name="bitis" value="@(Context.Request.Query["bitis"])"/>
+</div>
+<div class="cf-field">
+<label for="hizmetId">Hizmet</label>
+<select id="hizmetId" name="hizmetId" asp-items="ViewBag.Hizmetler">
+<option value="">Tümü</option>
+</select>
+</div>
+</div>
+<div class="cf-actions">
+<button class="cf-btn" type="submit">Filtrele</button>
+<a class="cf-btn secondary" asp-action="Raporlar">Temizle</a>
+</div>
+</form>
+</section>
+<section class="cf-card">
+<h2>Özet</h2>
+<div class="cf-summary">
+<div>Toplam randevu<strong>@Model.Sum(x=>x.Adet)</strong>
+</div>
+<div>Toplam tamamlanan hizmet ücreti<strong>@Model.Sum(x=>x.Ciro).ToString("N2") ₺</strong>
+</div>
+</div>@if (!Model.Any()) { <p class="cf-empty">Henüz kayıt bulunmuyor.</p> }
+else {
+<div class="cf-table-wrap">
+<table class="cf-table">
+<thead>
+<tr>
+<th scope="col">Hizmet</th>
+<th scope="col">Randevu Sayısı</th>
+<th scope="col">Ciro</th>
+</tr>
+</thead>
+<tbody>
+@foreach (var item in Model) { <tr>
+<td>@item.Hizmet</td>
+<td>@item.Adet</td>
+<td>@item.Ciro.ToString("N2") ₺</td>
+</tr> }
+</tbody>
+</table>
+</div> }</section>

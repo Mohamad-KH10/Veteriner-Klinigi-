@@ -1,50 +1,76 @@
-﻿<!DOCTYPE html>
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var panelController = User.IsInRole("Admin") ? "Admin" : User.IsInRole("Veteriner") ? "Veteriner" : User.IsInRole("Üye") ? "Uye" : "Home";
+    var panelName = User.IsInRole("Admin") ? "Admin Paneli" : User.IsInRole("Veteriner") ? "Veteriner Paneli" : "Üye Paneli";
+    var icons = Url.Content("~/images/clinic/icons.svg");
+    var isServices = ViewContext.RouteData.Values["controller"]?.ToString() == "Hizmetler";
+    var isVets = ViewContext.RouteData.Values["controller"]?.ToString() == "Veterinerler";
+    var isAbout = ViewContext.RouteData.Values["controller"]?.ToString() == "Hakkimizda";
+    var isContact = ViewContext.RouteData.Values["controller"]?.ToString() == "Iletisim";
+    var isHome = ViewContext.RouteData.Values["controller"]?.ToString() == "Home"
+        && ViewContext.RouteData.Values["action"]?.ToString() == "Index";
+    var showPublicMenu = !signedIn || isHome;
+}
+<!DOCTYPE html>
 <html lang="tr" dir="ltr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - VeterinerKlinigi</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - Veteriner Kliniği</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/VeterinerKlinigi.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/clinic-home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/clinic-services.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/clinic-public.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/clinic-panels.css" asp-append-version="true" />
 </head>
-<body class="d-flex flex-column min-vh-100">
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-white border-bottom box-shadow" style="background-color: #123f42;">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index" style="color: white;">VeterinerKlinigi</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+<body class="d-flex flex-column min-vh-100 clinic-shell">
+    <header class="clinic-header">
+        <nav class="navbar navbar-expand-lg navbar-dark clinic-nav" aria-label="Ana menü">
+            <div class="clinic-wrap nav-inner">
+                <div class="navbar-brand clinic-brand">
+                    <svg class="clinic-logo" aria-hidden="true"><use href="@(icons + "#logo")" /></svg>
+                    <span>Veteriner Kliniği</span>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#clinicMenu" aria-controls="clinicMenu" aria-expanded="false" aria-label="Menüyü aç">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-white" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" asp-area="" asp-controller="Klinik" asp-action="Index">Klinik</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" asp-area="" asp-controller="Hayvan" asp-action="Index">Hayvanlar</a>
-                        </li>
+                <div class="collapse navbar-collapse clinic-menu" id="clinicMenu">
+                    @if (showPublicMenu)
+                    {
+                    <ul class="navbar-nav clinic-links">
+                        <li class="nav-item"><a class="nav-link @(isHome ? "current" : "")" asp-controller="Home" asp-action="Index"><svg aria-hidden="true"><use href="@(icons + "#home")" /></svg>Ana Sayfa</a></li>
+                        <li class="nav-item"><a class="nav-link @(isServices ? "current" : "")" asp-controller="Hizmetler" asp-action="Index"><svg aria-hidden="true"><use href="@(icons + "#stethoscope")" /></svg>Hizmetler</a></li>
+                        <li class="nav-item"><a class="nav-link @(isVets ? "current" : "")" asp-controller="Veterinerler" asp-action="Index"><svg aria-hidden="true"><use href="@(icons + "#users")" /></svg>Veterinerler</a></li>
+                        <li class="nav-item"><a class="nav-link @(isAbout ? "current" : "")" asp-controller="Hakkimizda" asp-action="Index"><svg aria-hidden="true"><use href="@(icons + "#info")" /></svg>Hakkımızda</a></li>
+                        <li class="nav-item"><a class="nav-link @(isContact ? "current" : "")" asp-controller="Iletisim" asp-action="Index"><svg aria-hidden="true"><use href="@(icons + "#mail")" /></svg>İletişim</a></li>
                     </ul>
+                    }
+                    <div class="clinic-auth">
+                        @if (signedIn)
+                        {
+                            <a class="clinic-btn nav-login" asp-controller="@panelController" asp-action="Index">@panelName</a>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                <button class="clinic-btn nav-register" type="submit">Çıkış Yap</button>
+                            </form>
+                        }
+                        else
+                        {
+                        <a class="clinic-btn nav-login" asp-controller="Account" asp-action="Login"><svg aria-hidden="true"><use href="@(icons + "#login")" /></svg>Giriş Yap</a>
+                        <a class="clinic-btn nav-register" asp-controller="Account" asp-action="Register"><svg aria-hidden="true"><use href="@(icons + "#user-plus")" /></svg>Üye Ol</a>
+                        }
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container-fluid">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-   <footer class="border-top footer text-muted mt-auto position-static " style="background-color: #123f42; ">
-    <div class="container " style="color: white; text-align: center;">
-        &copy; 2026 - Veteriner Kliniği
-    </div>
-</footer>
+    <main class="flex-grow-1 @((isHome || isServices || isVets || isAbout || isContact) ? "clinic-main" : "container-fluid pb-3")" role="main">
+        @RenderBody()
+    </main>
+    <footer class="clinic-footer" id="iletisim">
+        <div class="clinic-wrap footer-inner"><span>© 2026 - Veteriner Kliniği</span><span><a class="text-white" asp-controller="Iletisim" asp-action="Index">İletişim ve çalışma saatleri</a></span></div>
+    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

@@ -1,25 +1,57 @@
+@model List<Randevu>
 @{
     ViewData["Title"] = "Randevularım";
     Layout = "/Views/Uye/_UyeLayout.cshtml";
 }
-<div class="vp-breadcrumb"><a asp-controller="Uye" asp-action="Index">Üye Paneli</a> / Randevularım</div>
-<header class="uye-heading"><div><span class="vp-eyebrow">HAYVAN SAHİBİ</span><h1>Randevularım</h1><p>Randevularınızı, durumlarını ve tamamlanan muayenelerin notlarını takip edin.</p></div></header>
-<div class="uye-notice" role="note"><strong>Tasarım önizlemesi</strong><span>Bu ekrandaki kayıtlar örnektir. Henüz veritabanından okunmuyor; kayıt, değişiklik ve silme işlemleri sonraki aşamada etkinleştirilecektir.</span></div>
-<section class="uye-panel"><div class="uye-panel-head"><div><h2>Randevu listesi</h2><p>Kendi hesabınıza ait randevular bu ekranda listelenecektir.</p></div></div>
-<div class="uye-toolbar"><div class="uye-field"><label for="StatusFilter">Durum</label><select id="StatusFilter" name="StatusFilter" ><option>Tümü</option><option>Bekliyor</option><option>Onaylandı</option><option>Reddedildi</option><option>Tamamlandı</option></select></div><a class="uye-btn uye-primary" asp-controller="Uye" asp-action="RandevuAl">+ Randevu Al</a></div><div class="uye-table-wrap"><table class="uye-table"><caption>Örnek kayıtlar — gerçek veriler değildir.</caption><thead><tr><th scope="col">Hayvan</th><th scope="col">Hizmet / Hekim</th><th scope="col">Tarih ve saat</th><th scope="col">Süre / Ücret</th><th scope="col">Durum</th><th scope="col">İşlemler</th></tr></thead><tbody><tr><td>Pamuk</td><td>Genel Muayene / Örnek Veteriner A</td><td>16.12.2026 10:00</td><td>30 dk / 500 TL</td><td><span class="uye-tag uye-pending">Bekliyor</span></td><td><a class="uye-text-btn" href="#randevu-detay">Detay</a> · <a class="uye-text-btn" href="#randevu-duzenle">Düzenle</a> · <a class="uye-text-btn uye-danger-text" href="#randevu-sil">İptal / Sil</a></td></tr><tr><td>Karabaş</td><td>Aşı / Örnek Veteriner B</td><td>10.12.2026 14:30</td><td>20 dk / 350 TL</td><td><span class="uye-tag">Tamamlandı</span></td><td><a class="uye-text-btn" href="#muayene-notu">Muayene notu</a></td></tr></tbody></table></div>
-</section><details class="uye-panel uye-form-section" id="randevu-detay"><summary>Randevu detayları — örnek</summary><dl class="uye-detail"><div><dt>Hayvan</dt><dd>Pamuk</dd></div><div><dt>Hizmet</dt><dd>Genel Muayene</dd></div><div><dt>Hekim</dt><dd>Örnek Veteriner A</dd></div><div><dt>Tarih / saat</dt><dd>16.12.2026 10:00</dd></div><div><dt>Süre / ücret</dt><dd>30 dk / 500 TL</dd></div><div><dt>Durum</dt><dd>Bekliyor</dd></div></dl></details><details class="uye-panel uye-form-section" id="randevu-duzenle"><summary>Randevu düzenleme — örnek</summary><div class="uye-fields"><div class="uye-field"><label for="EditApptPet">Evcil hayvan</label><select id="EditApptPet" name="EditApptPet" required><option>Pamuk</option><option>Karabaş</option></select></div><div class="uye-field"><label for="EditApptService">Hizmet</label><select id="EditApptService" name="EditApptService" required><option>Genel Muayene</option><option>Aşı</option><option>Diş Sağlığı</option></select></div><div class="uye-field"><label for="EditApptDoctor">Veteriner hekim</label><select id="EditApptDoctor" name="EditApptDoctor" required><option>Örnek Veteriner A</option><option>Örnek Veteriner B</option></select></div><div class="uye-field"><label for="EditApptDate">Randevu tarihi</label><input id="EditApptDate" name="EditApptDate" type="date" required value="2026-12-16" /></div><div class="uye-field"><label for="EditApptTime">Saat</label><input id="EditApptTime" name="EditApptTime" type="time" required value="10:00" /></div><div class="uye-field"><label for="EditApptNote">Ek açıklama</label><textarea id="EditApptNote" name="EditApptNote" rows="3" maxlength="500"></textarea></div></div><div class="uye-summary"><h3>Randevu özeti (örnek)</h3><dl class="uye-detail"><div><dt>Hizmet süresi</dt><dd>30 dakika</dd></div><div><dt>Ücret</dt><dd>500 TL</dd></div><div><dt>Durum</dt><dd><span class="uye-tag uye-pending">Bekliyor</span></dd></div><div><dt>Müsaitlik kontrolü</dt><dd>Henüz bağlanmadı</dd></div></dl><p>Hekimin müsaitliği, hizmet süresi ve mevcut randevular sunucuda kontrol edilecektir.</p></div><div class="uye-actions"><button type="button" class="uye-btn uye-primary" disabled>Değişiklikleri Kaydet</button></div></details><details class="uye-panel uye-form-section" id="randevu-sil"><summary>Randevu iptal / silme onayı — örnek</summary><div class="uye-delete">16.12.2026 tarihli Pamuk randevusunu iptal etmek istiyor musunuz?</div><div class="uye-actions"><button type="button" class="uye-btn uye-danger" disabled>Randevuyu İptal Et / Sil</button></div></details><details class="uye-panel uye-form-section" id="muayene-notu"><summary>Tamamlanan muayene notu — örnek</summary><dl class="uye-detail"><div><dt>Hayvan</dt><dd>Karabaş</dd></div><div><dt>Hekim</dt><dd>Örnek Veteriner B</dd></div><div><dt>Muayene tarihi</dt><dd>10.12.2026</dd></div><div><dt>Not</dt><dd>Veteriner tarafından kaydedilen muayene notu burada görüntülenecek.</dd></div></dl></details>
-
-<script>
-(function () {
-    function openDetail() {
-        const target = document.getElementById(window.location.hash.slice(1));
-        if (target && target.tagName === 'DETAILS') { target.open = true; target.scrollIntoView({block: 'start'}); }
-    }
-    window.addEventListener('hashchange', openDetail);
-    document.addEventListener('click', function (event) {
-        const link = event.target.closest('a[href^="#"]');
-        if (link) { const target = document.getElementById(link.hash.slice(1)); if (target && target.tagName === 'DETAILS') target.open = true; }
-    });
-    openDetail();
-})();
-</script>
+<div class="vp-breadcrumb">
+<a asp-action="Index">Panel</a> / Randevularım</div>
+<header class="cf-heading">
+<div>
+<span class="vp-eyebrow">VETERİNER KLİNİĞİ</span>
+<h1>Randevularım</h1>
+<p>Kendi randevularınız ve tamamlanan muayene notları.</p>
+</div>
+<a class="cf-btn secondary" asp-action="Index">← Genel Bakış</a>
+</header>
+<section class="cf-card">
+<h2>Randevular</h2>
+<div class="cf-actions mb-3">
+<a class="cf-btn" asp-action="RandevuAl">+ Randevu Al</a>
+</div>@if (!Model.Any()) { <p class="cf-empty">Henüz kayıt bulunmuyor.</p> }
+else {
+<div class="cf-table-wrap">
+<table class="cf-table">
+<thead>
+<tr>
+<th scope="col">Hayvan</th>
+<th scope="col">Hizmet</th>
+<th scope="col">Hekim</th>
+<th scope="col">Tarih / Saat</th>
+<th scope="col">Süre / Ücret</th>
+<th scope="col">Durum</th>
+<th scope="col">İşlemler</th>
+<th scope="col">Muayene Notu</th>
+</tr>
+</thead>
+<tbody>
+@foreach (var item in Model) { <tr>
+<td>@item.Hayvan.Name</td>
+<td>@item.Hizmet.HizmetAdi</td>
+<td>@item.Hekim.AdSoyad</td>
+<td>@item.Baslangic.ToString("dd.MM.yyyy HH:mm") – @item.Bitis.ToString("HH:mm")</td>
+<td>@item.Sure dk<br/>@item.Ucret.ToString("N2") ₺</td>
+<td>
+<span class="cf-status @item.Durum">@ClinicService.DurumAdi(item.Durum)</span>
+</td>
+<td>
+<div class="cf-row-actions">@if ((item.Durum == RandevuDurumu.Bekliyor || item.Durum == RandevuDurumu.Onaylandi) && item.Baslangic > ClinicService.Now) { <a class="cf-btn secondary small" asp-action="RandevuAl" asp-route-id="@item.Id">Düzenle</a>
+<form asp-action="RandevuIptal" method="post" data-confirm="Randevuyu iptal etmek istiyor musunuz?">
+<input name="id" type="hidden" value="@item.Id"/>
+<button type="submit" class="cf-btn danger small">İptal Et</button>
+</form> } else { <span class="cf-muted">—</span> }</div>
+</td>
+<td class="cf-note">@item.MuayeneNotu</td>
+</tr> }
+</tbody>
+</table>
+</div> }</section>

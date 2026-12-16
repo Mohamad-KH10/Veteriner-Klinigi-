@@ -1,0 +1,33 @@
+@model Klinik
+@{
+    ViewData["Title"] = "İletişim";
+    var icons = Url.Content("~/images/clinic/icons.svg");
+}
+<div class="public-page">
+    <section class="public-hero contact-hero">
+        <div class="clinic-wrap public-hero-grid">
+            <div>
+                <div class="public-crumb"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a> / İletişim</div>
+                <div class="public-kicker"><svg aria-hidden="true"><use href="@(icons + "#mail")" /></svg> BİZE ULAŞIN</div>
+                <h1>İletişim</h1>
+                <p>Kliniğimizin iletişim bilgilerine, çalışma saatlerine ve randevu seçeneklerine bu sayfadan ulaşabilirsiniz.</p>
+                <a class="clinic-btn solid-btn" href="#iletisim-bilgileri">İletişim Bilgileri <svg aria-hidden="true"><use href="@(icons + "#arrow-right")" /></svg></a>
+            </div>
+            <img class="public-hero-photo" src="~/images/clinic/services/yatili-tedavi.webp" alt="Klinikte dinlenen bir kedi" />
+        </div>
+    </section>
+    <section class="clinic-wrap public-content" id="iletisim-bilgileri">
+        <div class="public-heading"><h2>İletişim Bilgilerimiz</h2><p>Bilgiler klinik yönetimi tarafından tanımlandığında güncellenecektir.</p></div>
+        <div class="public-grid contact-grid">
+            <article class="public-card public-value"><span class="public-value-icon"><svg aria-hidden="true"><use href="@(icons + "#home")" /></svg></span><h3>Adres</h3><p>@(string.IsNullOrWhiteSpace(Model.Adres) ? "Adres bilgisi henüz tanımlanmadı." : Model.Adres)</p></article>
+            <article class="public-card public-value"><span class="public-value-icon"><svg aria-hidden="true"><use href="@(icons + "#mail")" /></svg></span><h3>Telefon</h3><p>@(string.IsNullOrWhiteSpace(Model.Telefon) ? "Telefon numarası henüz tanımlanmadı." : Model.Telefon)</p></article>
+            <article class="public-card public-value"><span class="public-value-icon"><svg aria-hidden="true"><use href="@(icons + "#mail")" /></svg></span><h3>E-posta</h3><p>@(string.IsNullOrWhiteSpace(Model.Eposta) ? "E-posta adresi henüz tanımlanmadı." : Model.Eposta)</p></article>
+            <article class="public-card public-value"><span class="public-value-icon"><svg aria-hidden="true"><use href="@(icons + "#calendar")" /></svg></span><h3>Çalışma Saatleri</h3><div>@foreach (var saat in (List<KlinikSaat>)ViewBag.Saatler) { <div><strong>@ClinicService.GunAdi(saat.Gun):</strong> @(saat.AcikMi ? saat.Baslangic.ToString("HH:mm") + " – " + saat.Bitis.ToString("HH:mm") : "Kapalı")</div> }</div></article>
+        </div>
+        <div class="public-grid contact-panels">
+            <article class="public-card public-location"><span class="public-value-icon"><svg aria-hidden="true"><use href="@(icons + "#home")" /></svg></span><h2>Konum</h2><p>Kliniğimizin kayıtlı adresi:</p><div class="location-status">@(string.IsNullOrWhiteSpace(Model.Adres) ? "Konum henüz eklenmedi" : Model.Adres)</div></article>
+            <article class="public-card public-question"><h2>Sık Sorulan Sorular</h2><details><summary>Nasıl randevu alabilirim?</summary><p>Hesabınıza giriş yaparak hizmet, hayvan ve uygun hekim seçebilirsiniz.</p></details><details><summary>Hizmetleri nereden inceleyebilirim?</summary><p><a asp-controller="Hizmetler" asp-action="Index">Hizmetler sayfası</a> üzerinden hizmetlerimizi inceleyebilirsiniz.</p></details><details><summary>Veteriner hekim bilgilerine nasıl ulaşabilirim?</summary><p><a asp-controller="Veterinerler" asp-action="Index">Veterinerler sayfasında</a> hekimlerin uzmanlık alanlarını görebilirsiniz.</p></details></article>
+        </div>
+        <div class="public-banner"><div><h2>Hesabınıza giriş yapın</h2><p>Üyelik ve randevu işlemleri için giriş sayfamızı ziyaret edin.</p></div><a class="clinic-btn solid-btn" asp-controller="Account" asp-action="Login">Giriş Yap <svg aria-hidden="true"><use href="@(icons + "#login")" /></svg></a></div>
+    </section>
+</div>
