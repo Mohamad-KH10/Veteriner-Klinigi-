@@ -1,5 +1,5 @@
 @{
-    var current = ViewContext.RouteData.Values["action"]?.ToString();
+    var current = ViewContext.RouteData.Values["controller"]?.ToString() == "Uye" ? ViewContext.RouteData.Values["action"]?.ToString() : "Ai";
 }
 <aside class="vp-sidebar" aria-label="Panel menüsü">
         <div class="vp-side-heading"><span>ÇALIŞMA ALANI</span><strong>Üye Paneli</strong></div>
@@ -10,6 +10,7 @@
             <a asp-controller="Uye" asp-action="AsiKayitlari" class="@(current == "AsiKayitlari" ? "vp-active" : "")" aria-current="@(current == "AsiKayitlari" ? "page" : null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span>Aşı Kayıtları</span></a>
             <a asp-controller="Uye" asp-action="RandevuAl" class="@(current == "RandevuAl" ? "vp-active" : "")" aria-current="@(current == "RandevuAl" ? "page" : null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg><span>Randevu Al</span></a>
             <a asp-controller="Uye" asp-action="Randevularim" class="@(current == "Randevularim" ? "vp-active" : "")" aria-current="@(current == "Randevularim" ? "page" : null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Randevularım</span></a>
+            <a asp-controller="Ai" asp-action="Index" class="@(current == "Ai" ? "vp-active" : "")" aria-current="@(current == "Ai" ? "page" : null)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="4"/><path d="M12 2v4M8 12h.01M16 12h.01M9 16h6M2 10v5m20-5v5"/></svg><span>AI Asistanı</span></a>
         </nav>
         <div class="vp-side-note"><strong>Veteriner Kliniği</strong><span>Güvenli kullanıcı alanı</span></div>
     </aside>

@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Veteriner AI Asistanı";
+    Layout = "/Views/Uye/_UyeLayout.cshtml";
+}
+<link rel="stylesheet" href="~/css/clinic-ai.css" asp-append-version="true" />
+<div class="vp-breadcrumb"><a asp-controller="Uye" asp-action="Index">Panel</a> / AI Asistanı</div>
+<header class="cf-heading"><div><span class="vp-eyebrow">VETERİNER KLİNİĞİ</span><h1>Veteriner AI Asistanı</h1><p>Hizmetler, aşı kayıtları ve randevular hakkında sohbet edin.</p></div></header>
+<section class="ai-chat" id="clinic-ai" data-send="@Url.Action("Send", "Ai")" data-confirm="@Url.Action("Confirm", "Ai")">
+    <header class="ai-head"><span class="ai-avatar" aria-hidden="true">AI</span><div><strong>Klinik Asistanı</strong><small>Yapay zekâ destekli üye hizmetleri</small></div><button type="button" id="ai-reset" class="ai-reset">Yeni sohbet</button></header>
+    <div class="ai-log" id="ai-log" role="log" aria-live="polite" aria-label="Sohbet mesajları"></div>
+    <div class="ai-suggestions" aria-label="Örnek sorular">
+        <button type="button">Hangi hizmetler var?</button><button type="button">Hayvanlarımın aşı kayıtları nedir?</button><button type="button">Randevu almak istiyorum.</button>
+    </div>
+    <form id="ai-form" class="ai-form">
+        @Html.AntiForgeryToken()
+        <label class="ai-consent"><input type="checkbox" id="ai-consent" required /> Mesajlarımın ve gerekli klinik bilgilerinin Groq AI hizmetine gönderilmesini kabul ediyorum. Kişisel veya gizli bilgi paylaşmayın.</label>
+        <div class="ai-inputrow"><textarea id="ai-message" rows="2" maxlength="1000" required placeholder="Mesajınızı yazın..." aria-label="Mesajınız"></textarea><button id="ai-send" type="submit" class="cf-btn">Gönder</button></div>
+        <small>AI hata yapabilir. Tıbbi teşhis için veteriner hekiminize başvurun. Randevular yalnızca açık onayınızla kaydedilir.</small>
+    </form>
+</section>
+@section Scripts {
+    <script src="~/js/clinic-ai.js" asp-append-version="true"></script>
+}

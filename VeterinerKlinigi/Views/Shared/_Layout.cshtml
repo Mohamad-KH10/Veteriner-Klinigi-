@@ -29,10 +29,10 @@
     <header class="clinic-header">
         <nav class="navbar navbar-expand-lg navbar-dark clinic-nav" aria-label="Ana menü">
             <div class="clinic-wrap nav-inner">
-                <div class="navbar-brand clinic-brand">
+                <a class="navbar-brand clinic-brand" asp-controller="Home" asp-action="Index" aria-label="Veteriner Kliniği - Ana Sayfa">
                     <svg class="clinic-logo" aria-hidden="true"><use href="@(icons + "#logo")" /></svg>
                     <span>Veteriner Kliniği</span>
-                </div>
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#clinicMenu" aria-controls="clinicMenu" aria-expanded="false" aria-label="Menüyü aç">
                     <span class="navbar-toggler-icon"></span>
                 </button>
